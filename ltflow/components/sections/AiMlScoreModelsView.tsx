@@ -6,6 +6,7 @@ import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import CountUp from "@/components/CountUp";
+import { getAiSuiteModelSlug } from "@/utils/aiSuiteSubpages";
 
 import SectionRenderer from "@/components/SectionRenderer";
 import {
@@ -477,219 +478,6 @@ export default function AiMlScoreModelsView({ solution }: AiMlScoreModelsViewPro
       />
 
       {/* ──────────────────────────────────────────────────────────────────────────
-          SECTION 1: EXECUTIVE OVERVIEW — Adaptive AI Decisioning Architecture
-      ────────────────────────────────────────────────────────────────────────── */}
-      <section 
-        id="overview"
-        aria-labelledby="overview-heading"
-        className="relative py-20 px-6 sm:px-8 lg:px-16 bg-gradient-to-b from-white via-[#faf7fd] to-white border-b border-purple-100/70 overflow-hidden"
-      >
-        <div className="max-w-7xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-purple-100/80 text-[#9a3f91] text-xs font-bold tracking-widest uppercase mb-4 border border-purple-200/60 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#9a3f91]" />
-              EXECUTIVE OVERVIEW
-            </span>
-            <h2 id="overview-heading" className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
-              AI Intelligent Suite: Adaptive Credit Underwriting Architecture
-            </h2>
-            <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
-              Modernize underwriting with an end-to-end AI Intelligent Suite that automates alternative data ingestion, predictive risk evaluation, and credit policy rules seamlessly.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: 3 Architectural Pillars */}
-            <div className="lg:col-span-6 space-y-4">
-              {/* Pillar 1 */}
-              <div className="group rounded-2xl p-5 sm:p-6 bg-white border border-purple-100/80 shadow-xs hover:border-purple-300 hover:shadow-md transition-all duration-300">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-purple-50 text-[#623f99] border border-purple-100 flex items-center justify-center flex-shrink-0 group-hover:bg-gradient-to-r group-hover:from-[#623f99] group-hover:to-[#9a3f91] group-hover:text-white transition-colors duration-300">
-                    <Database className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="font-mono text-[10.5px] font-bold text-[#9a3f91] uppercase tracking-wider block mb-1">
-                      MULTIMODAL DATA INGESTION
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
-                      Alternative &amp; Behavioral Data Ingestion
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      Synthesize traditional bureau scores with real-time Account Aggregator bank cashflows, GST invoicing, device telemetry, and utility records for comprehensive borrower profiling.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Pillar 2 */}
-              <div className="group rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-purple-50/70 via-white to-purple-50/40 border border-purple-200 shadow-md shadow-purple-900/5 hover:shadow-lg transition-all duration-300">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#623f99] to-[#9a3f91] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-                    <Zap className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="font-mono text-[10.5px] font-bold text-[#9a3f91] uppercase tracking-wider block mb-1">
-                      INTELLIGENT SUITE ORCHESTRATION
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
-                      Automated Real-Time Decision Engine
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      Cloud-native microservices power the AI Intelligent Suite, executing credit policy checks and limit recommendations directly across digital onboarding journeys.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Pillar 3 */}
-              <div className="group rounded-2xl p-5 sm:p-6 bg-white border border-purple-100/80 shadow-xs hover:border-purple-300 hover:shadow-md transition-all duration-300">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-purple-50 text-[#623f99] border border-purple-100 flex items-center justify-center flex-shrink-0 group-hover:bg-gradient-to-r group-hover:from-[#623f99] group-hover:to-[#9a3f91] group-hover:text-white transition-colors duration-300">
-                    <Scale className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <span className="font-mono text-[10.5px] font-bold text-[#9a3f91] uppercase tracking-wider block mb-1">
-                      EXPLAINABLE AI &amp; GOVERNANCE
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1.5">
-                      Explainable AI &amp; Regulatory Governance
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed">
-                      Transparent decisioning framework providing clear adverse action reason codes, risk factor weights, and auditable governance aligned with lending guidelines.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Visual Architecture Graphic */}
-            <div className="lg:col-span-6">
-              <div className="relative rounded-3xl border border-purple-200/90 bg-white p-6 sm:p-8 shadow-2xl shadow-purple-950/10 overflow-hidden">
-                <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#623f99] via-[#7c3aed] to-[#9a3f91]" />
-                
-                {/* Visual Pipeline Header */}
-                <div className="flex items-center justify-between pb-5 border-b border-slate-100">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-purple-100 text-[#623f99] flex items-center justify-center">
-                      <BrainCircuit className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-bold text-slate-900">
-                        iFLOW AI Intelligent Decision Mesh
-                      </h4>
-                      <p className="text-[11px] font-mono text-slate-400">
-                        INTELLIGENT ARCHITECTURE
-                      </p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-mono font-bold">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                    Automated Workflow
-                  </span>
-                </div>
-
-                {/* Stack Visualization */}
-                <div className="py-6 space-y-3.5">
-                  {/* Layer 1: Data Ingestion */}
-                  <div className="rounded-xl p-3.5 bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-mono text-xs font-bold">
-                        L1
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-slate-900">
-                          Omnichannel Data Layer
-                        </p>
-                        <p className="text-[11px] text-slate-500">
-                          Credit Bureaus + Account Aggregator + GST + Business Data
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono text-slate-400 font-semibold uppercase">
-                      Ingestion
-                    </span>
-                  </div>
-
-                  {/* Layer 2: Feature Store & AI Models */}
-                  <div className="rounded-xl p-3.5 bg-gradient-to-r from-purple-50 via-purple-100/40 to-fuchsia-50 border border-purple-200 flex items-center justify-between shadow-2xs">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-[#623f99] text-white flex items-center justify-center font-mono text-xs font-bold">
-                        L2
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-[#623f99]">
-                          AI Intelligent Suite Model Ensemble
-                        </p>
-                        <p className="text-[11px] text-slate-600">
-                          Credit Risk + Business Assessment + Behavioral Intelligence
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono text-[#9a3f91] font-bold uppercase">
-                      Inference
-                    </span>
-                  </div>
-
-                  {/* Layer 3: Business Rules Engine */}
-                  <div className="rounded-xl p-3.5 bg-slate-50 border border-slate-200/80 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-purple-100 text-[#7c3aed] flex items-center justify-center font-mono text-xs font-bold">
-                        L3
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-slate-900">
-                          Business Rules Engine (BRE)
-                        </p>
-                        <p className="text-[11px] text-slate-500">
-                          Configurable Policies + Custom Knockouts + Limit Rules
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono text-slate-400 font-semibold uppercase">
-                      Policy
-                    </span>
-                  </div>
-
-                  {/* Layer 4: Output & Audit */}
-                  <div className="rounded-xl p-3.5 bg-emerald-50/70 border border-emerald-200/70 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-mono text-xs font-bold">
-                        L4
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-emerald-950">
-                          Decision Output &amp; Audit Trail
-                        </p>
-                        <p className="text-[11px] text-emerald-700">
-                          Automated Approvals, Referrals &amp; Comprehensive Audit Logging
-                        </p>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-mono text-emerald-600 font-bold uppercase">
-                      Webhook
-                    </span>
-                  </div>
-                </div>
-
-                {/* Footer Badges */}
-                <div className="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3 text-xs">
-                  <div className="flex items-center gap-2 text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span className="font-semibold">Explainable AI (XAI)</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-slate-700">
-                    <ShieldCheck className="w-4 h-4 text-[#7c3aed] flex-shrink-0" />
-                    <span className="font-semibold">ISO 27001 &amp; SOC-2</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────────────────────────────────────────────────────────────
           DYNAMIC STRAPI SECTIONS RENDERER (Renders all Strapi sections in order)
       ────────────────────────────────────────────────────────────────────────── */}
       {sections.map((section: any, sectionIdx: number) => {
@@ -882,17 +670,19 @@ export default function AiMlScoreModelsView({ solution }: AiMlScoreModelsViewPro
                     </div>
                   )}
 
-                  {/* Secondary 4-Card Overview Grid */}
+                  {/* Secondary 4-Card Overview Grid — Clicking opens dedicated model page */}
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {dynamicModels.map((model: any, idx: number) => {
                       const bullets = parseBulletPoints(model.features);
                       const meta = getModelMetadata(idx, model.name);
                       const modelImg = model.diagram?.url ? toUrl(model.diagram.url) : null;
+                      const modelSlug = getAiSuiteModelSlug(model.name);
 
                       return (
-                        <div
+                        <Link
                           key={model.id || idx}
-                          className="rounded-2xl border border-slate-200 bg-white flex flex-col justify-between overflow-hidden"
+                          href={`/solutions/ai-intelligent-suite/${modelSlug}`}
+                          className="group rounded-2xl border border-slate-200 bg-white flex flex-col justify-between overflow-hidden hover:border-purple-300 hover:shadow-xl hover:shadow-purple-950/10 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                         >
                           <div>
                             {/* Card Top Image Frame */}
@@ -903,7 +693,7 @@ export default function AiMlScoreModelsView({ solution }: AiMlScoreModelsViewPro
                                   alt={sanitize(model.name)}
                                   fill
                                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                                  className="object-cover"
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
                                   unoptimized
                                 />
                               </div>
@@ -921,16 +711,21 @@ export default function AiMlScoreModelsView({ solution }: AiMlScoreModelsViewPro
                                 </div>
                               )}
 
-                              <h3 className="text-base font-bold text-slate-900 mb-2 leading-snug">
+                              <h3 className="text-base font-bold text-slate-900 mb-2 leading-snug group-hover:text-[#623f99] transition-colors">
                                 {sanitize(model.name)}
                               </h3>
 
-                              <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-2">
+                              <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed mb-3">
                                 {bullets[0] || "Advanced artificial intelligence credit evaluation model."}
                               </p>
                             </div>
                           </div>
-                        </div>
+
+                          <div className="px-5 py-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#623f99] bg-[#fcfaff]/60">
+                            <span>Learn more</span>
+                            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                          </div>
+                        </Link>
                       );
                     })}
                   </div>

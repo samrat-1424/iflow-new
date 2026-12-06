@@ -82,7 +82,7 @@ const SOLUTION_META: Record<string, SolutionMeta> = {
     defaultDesc: "Deploy instant credit models and flexible buy-now-pay-later checkouts at scale.",
     icon: Wallet,
   },
-  "msme-and-agri-tech-on-boarding-journeys": {
+  "customer-onboarding-journey": {
     tag: "ONBOARDING",
     tagColor: "text-purple-700",
     defaultDesc: "Digitize complex rural, MSME, and agri-focused borrowing journeys with ease.",
@@ -152,7 +152,7 @@ const ORDERED_SOLUTIONS = [
   { id: 5, title: "Collection", slug: "collection" },
   { id: 6, title: "Pool Buyout", slug: "pool-buyout" },
   { id: 7, title: "Distribution", slug: "distribution" },
-  { id: 8, title: "MSME and Agri Tech On-Boarding Journeys", slug: "msme-and-agri-tech-on-boarding-journeys" },
+  { id: 8, title: "Customer Onboarding Journey", slug: "customer-onboarding-journey" },
   { id: 9, title: "DSA Management System", slug: "dsa" },
   { id: 10, title: "API-Services", slug: "on-boarding-journey" },
   { id: 11, title: "BICRI", slug: "bicri" },
@@ -279,7 +279,7 @@ export default function SolutionsSection({
         {(() => {
           const poolBuyout = solutions.find((s) => s.slug === "pool-buyout") || solutions[5];
           const distribution = solutions.find((s) => s.slug === "distribution") || solutions[6];
-          const msme = solutions.find((s) => s.slug === "msme-and-agri-tech-on-boarding-journeys") || solutions[7];
+          const msme = solutions.find((s) => s.slug === "customer-onboarding-journey") || solutions[7];
 
           const poolMeta = (poolBuyout && SOLUTION_META[poolBuyout.slug]) || {
             tag: "CAPITAL FLOW",
@@ -458,7 +458,7 @@ export default function SolutionsSection({
             "collection",
             "pool-buyout",
             "distribution",
-            "msme-and-agri-tech-on-boarding-journeys",
+            "customer-onboarding-journey",
             "dsa",
             "dsa-management-system",
             "on-boarding-journey",

@@ -16,7 +16,7 @@ const SOLUTION_ORDER = [
   "collection",
   "pool-buyout",
   "distribution",
-  "msme-and-agri-tech-on-boarding-journeys",
+  "customer-onboarding-journey",
   "dsa",
   "dsa-management-system",
   "on-boarding-journey",
@@ -106,8 +106,21 @@ export const fetchSolutions = async ({ page = 1, pageSize = 100 } = {}) => {
       if (Array.isArray(data.data) && data.data.length > 0) {
         strapiSolutions = data.data.map((solution: any) => {
           const isAiMl = solution.slug === "ai-ml-score-models" || solution.slug === "ai-intelligent-suite";
-          const finalSlug = isAiMl ? "ai-intelligent-suite" : solution.slug;
-          const finalTitle = isAiMl ? "AI Intelligent Suite" : solution.title;
+          const isCustomerOnboarding = [
+            "customer-onboarding-journey",
+            "customer-onboarding-journeys",
+            "msme-and-agri-tech-on-boarding-journeys",
+          ].includes(String(solution.slug || "").toLowerCase());
+          const finalSlug = isAiMl
+            ? "ai-intelligent-suite"
+            : isCustomerOnboarding
+            ? "customer-onboarding-journey"
+            : solution.slug;
+          const finalTitle = isAiMl
+            ? "AI Intelligent Suite"
+            : isCustomerOnboarding
+            ? "Customer Onboarding Journey"
+            : solution.title;
           return {
             id: solution.id,
             title: finalTitle,
@@ -144,8 +157,21 @@ export const fetchSolutions = async ({ page = 1, pageSize = 100 } = {}) => {
         if (Array.isArray(prodData.data)) {
           strapiSolutions = prodData.data.map((solution: any) => {
             const isAiMl = solution.slug === "ai-ml-score-models" || solution.slug === "ai-intelligent-suite";
-            const finalSlug = isAiMl ? "ai-intelligent-suite" : solution.slug;
-            const finalTitle = isAiMl ? "AI Intelligent Suite" : solution.title;
+            const isCustomerOnboarding = [
+              "customer-onboarding-journey",
+              "customer-onboarding-journeys",
+              "msme-and-agri-tech-on-boarding-journeys",
+            ].includes(String(solution.slug || "").toLowerCase());
+            const finalSlug = isAiMl
+              ? "ai-intelligent-suite"
+              : isCustomerOnboarding
+              ? "customer-onboarding-journey"
+              : solution.slug;
+            const finalTitle = isAiMl
+              ? "AI Intelligent Suite"
+              : isCustomerOnboarding
+              ? "Customer Onboarding Journey"
+              : solution.title;
             return {
               id: solution.id,
               title: finalTitle,
@@ -274,18 +300,31 @@ export const fetchSolution = async (slug: string): Promise<Solution | null> => {
     ? { Authorization: `Bearer ${token}` }
     : {};
 
-  // Handle slug aliases for DSA and AI Intelligent Suite
+  // Handle slug aliases for DSA, AI Intelligent Suite, and Customer Onboarding Journey
   const isAiMlRequest = slug === "ai-intelligent-suite" || slug === "ai-ml-score-models";
+  const isCustomerOnboardingRequest = [
+    "customer-onboarding-journey",
+    "customer-onboarding-journeys",
+    "msme-and-agri-tech-on-boarding-journeys",
+  ].includes(slug.toLowerCase());
+
   const querySlugs =
     slug === "dsa" || slug === "dsa-management-system"
       ? ["dsa", "dsa-management-system"]
       : isAiMlRequest
       ? ["ai-intelligent-suite", "ai-ml-score-models"]
+      : isCustomerOnboardingRequest
+      ? [
+          "customer-onboarding-journey",
+          "Customer-Onboarding-Journeys",
+          "customer-onboarding-journeys",
+          "msme-and-agri-tech-on-boarding-journeys",
+        ]
       : [slug];
 
   const queryPart =
     querySlugs.length > 1
-      ? `filters[slug][$in][0]=${querySlugs[0]}&filters[slug][$in][1]=${querySlugs[1]}`
+      ? querySlugs.map((s, idx) => `filters[slug][$in][${idx}]=${s}`).join("&")
       : `filters[slug][$eq]=${querySlugs[0]}`;
 
   const populateParams =
@@ -407,6 +446,8 @@ export const fetchSolution = async (slug: string): Promise<Solution | null> => {
         badge: section.badge || "",
         title: section.title || "",
         description: section.description || "",
+        display_location: section.display_location || null,
+        controls: section.controls || undefined,
         companyName: section.companyName || "",
         companySubtitle: section.companySubtitle || "",
         businessChallenge: section.businessChallenge || "",
@@ -628,8 +669,23 @@ export const fetchSolution = async (slug: string): Promise<Solution | null> => {
     : undefined;
 
   const isAiMl = isAiMlRequest || rawSolution.slug === "ai-ml-score-models" || rawSolution.slug === "ai-intelligent-suite";
-  const finalSlug = isAiMl ? "ai-intelligent-suite" : rawSolution.slug;
-  const finalTitle = isAiMl ? "AI Intelligent Suite" : rawSolution.title;
+  const isCustomerOnboarding =
+    isCustomerOnboardingRequest ||
+    [
+      "customer-onboarding-journey",
+      "customer-onboarding-journeys",
+      "msme-and-agri-tech-on-boarding-journeys",
+    ].includes(String(rawSolution.slug || "").toLowerCase());
+  const finalSlug = isAiMl
+    ? "ai-intelligent-suite"
+    : isCustomerOnboarding
+    ? "customer-onboarding-journey"
+    : rawSolution.slug;
+  const finalTitle = isAiMl
+    ? "AI Intelligent Suite"
+    : isCustomerOnboarding
+    ? "Customer Onboarding Journey"
+    : rawSolution.title;
 
   const rawMetaTitle =
     rawSolution.meta_fields?.meta_title ||

@@ -457,7 +457,6 @@ export default function PoolBuyoutView({ solution }: PoolBuyoutViewProps) {
                   <div className="space-y-24">
                     {whyPillars.map((pillar, idx) => {
                       const isEven = idx % 2 === 0;
-                      const IconComp = pillar.icon;
 
                       return (
                         <div
@@ -499,23 +498,6 @@ export default function PoolBuyoutView({ solution }: PoolBuyoutViewProps) {
                                   </span>
                                 </div>
                               ))}
-                            </div>
-
-                            {/* Metric Tag Box */}
-                            <div className="pt-4 flex items-center gap-4">
-                              <div className="px-4 py-2 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center gap-3 shadow-2xs">
-                                <div className="w-8 h-8 rounded-lg bg-purple-100 text-[#7c3aed] flex items-center justify-center">
-                                  <IconComp className="w-4 h-4" />
-                                </div>
-                                <div>
-                                  <span className="text-[10px] font-mono font-bold text-slate-400 uppercase block">
-                                    {pillar.metricLabel}
-                                  </span>
-                                  <span className="text-xs sm:text-sm font-bold text-slate-900">
-                                    {pillar.metric}
-                                  </span>
-                                </div>
-                              </div>
                             </div>
                           </div>
 

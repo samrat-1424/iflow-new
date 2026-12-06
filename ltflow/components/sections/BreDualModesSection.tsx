@@ -79,13 +79,6 @@ export default function BreDualModesSection() {
           <div className="lg:col-span-5 rounded-3xl border border-purple-400/20 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-7 sm:p-9 backdrop-blur-xl relative flex flex-col justify-between hover:border-purple-400/40 transition-all shadow-2xl shadow-purple-950/40 h-full group">
             {/* Header */}
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs font-bold tracking-widest text-[#ec4899] uppercase">
-                  MODE A · AUTOMATED
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400/50" />
-              </div>
-
               <h3 className="text-2xl sm:text-[26px] font-extrabold text-white tracking-tight mb-2.5 group-hover:text-purple-200 transition-colors">
                 Background decisioning
               </h3>
@@ -113,12 +106,6 @@ export default function BreDualModesSection() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            {/* Bottom Tag */}
-            <div className="mt-8 pt-4 border-t border-purple-400/15 flex items-center justify-between text-xs text-purple-300/80">
-              <span className="font-medium">Execution: Straight-Through (STP)</span>
-              <span className="font-mono text-emerald-400 font-semibold">&lt; 95ms</span>
             </div>
           </div>
 
@@ -156,13 +143,6 @@ export default function BreDualModesSection() {
           <div className="lg:col-span-5 rounded-3xl border border-purple-400/20 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-7 sm:p-9 backdrop-blur-xl relative flex flex-col justify-between hover:border-purple-400/40 transition-all shadow-2xl shadow-purple-950/40 h-full group">
             {/* Header */}
             <div>
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs font-bold tracking-widest text-[#ec4899] uppercase">
-                  MODE B · EXPLAINABLE
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-sm shadow-amber-400/50" />
-              </div>
-
               <h3 className="text-2xl sm:text-[26px] font-extrabold text-white tracking-tight mb-2.5 group-hover:text-purple-200 transition-colors">
                 Manual case processing
               </h3>
@@ -226,12 +206,6 @@ export default function BreDualModesSection() {
                   ))}
                 </div>
               </div>
-            </div>
-
-            {/* Bottom Tag */}
-            <div className="mt-8 pt-4 border-t border-purple-400/15 flex items-center justify-between text-xs text-purple-300/80">
-              <span className="font-medium">Governance: Maker-Checker Audited</span>
-              <span className="font-mono text-purple-200 font-semibold">Full Trace</span>
             </div>
           </div>
         </div>

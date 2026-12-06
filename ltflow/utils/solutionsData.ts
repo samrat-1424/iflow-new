@@ -67,9 +67,9 @@ export const NAV_SOLUTIONS: NavSolutionItem[] = [
     icon: ShoppingBag,
   },
   {
-    slug: "msme-and-agri-tech-on-boarding-journeys",
+    slug: "customer-onboarding-journey",
     tag: "ONBOARDING",
-    name: "MSME & Agri Onboarding",
+    name: "Customer Onboarding Journey",
     blurb: "Digitize rural, MSME and agri borrowing journeys.",
     icon: Tractor,
   },
@@ -127,7 +127,7 @@ export const SOLUTION_GROUPS: SolutionGroup[] = [
     label: "Origination",
     slugs: [
       "loan-origination-los",
-      "msme-and-agri-tech-on-boarding-journeys",
+      "customer-onboarding-journey",
       "on-boarding-journey",
     ],
   },
@@ -149,13 +149,20 @@ export function getSolutionBySlug(slug: string): NavSolutionItem | undefined {
   if (slug === "ai-ml-score-models") {
     return NAV_SOLUTIONS.find((s) => s.slug === "ai-intelligent-suite");
   }
+  if (
+    slug === "msme-and-agri-tech-on-boarding-journeys" ||
+    slug === "Customer-Onboarding-Journeys" ||
+    slug === "customer-onboarding-journeys"
+  ) {
+    return NAV_SOLUTIONS.find((s) => s.slug === "customer-onboarding-journey");
+  }
   return NAV_SOLUTIONS.find((s) => s.slug === slug);
 }
 
 export const NAV_SOLUTIONS_COL1: NavSolutionItem[] = [
   NAV_SOLUTIONS.find((s) => s.slug === "co-lending")!,
   NAV_SOLUTIONS.find((s) => s.slug === "loan-origination-los")!,
-  NAV_SOLUTIONS.find((s) => s.slug === "msme-and-agri-tech-on-boarding-journeys")!,
+  NAV_SOLUTIONS.find((s) => s.slug === "customer-onboarding-journey")!,
   NAV_SOLUTIONS.find((s) => s.slug === "on-boarding-journey")!,
   NAV_SOLUTIONS.find((s) => s.slug === "dsa")!,
 ].filter(Boolean);
@@ -185,7 +192,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     title: "Origination",
     items: [
       NAV_SOLUTIONS.find((s) => s.slug === "loan-origination-los"),
-      NAV_SOLUTIONS.find((s) => s.slug === "msme-and-agri-tech-on-boarding-journeys"),
+      NAV_SOLUTIONS.find((s) => s.slug === "customer-onboarding-journey"),
       NAV_SOLUTIONS.find((s) => s.slug === "on-boarding-journey"),
     ].filter((s): s is NavSolutionItem => Boolean(s)),
   },

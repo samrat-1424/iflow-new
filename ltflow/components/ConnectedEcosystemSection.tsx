@@ -53,8 +53,8 @@ const MOVEMENTS: Movement[] = [
     modules: [
       { label: "Loan Origination System", href: "/solutions/loan-origination-los" },
       {
-        label: "MSME & Agri-Tech Journeys",
-        href: "/solutions/msme-and-agri-tech-on-boarding-journeys",
+        label: "Customer Onboarding Journey",
+        href: "/solutions/customer-onboarding-journey",
       },
       { label: "API Services", href: "/solutions/on-boarding-journey" },
     ],

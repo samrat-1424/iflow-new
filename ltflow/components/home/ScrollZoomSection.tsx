@@ -65,12 +65,12 @@ const OPPORTUNITIES_DATA: Record<string, OpportunityItem[]> = {
     },
     {
       id: "nbfc-2",
-      title: "MSME & Agri Digital Onboarding",
+      title: "Customer Onboarding Journey",
       subtitle: "Cash-flow underwriting, GST analytics & assisted field agent flows",
       meta: ["GST & Bank Scraping", "Field Agent App"],
       category: "nbfc",
       actionText: "Explore solution",
-      slug: "msme-and-agri-tech-on-boarding-journeys",
+      slug: "customer-onboarding-journey",
     },
     {
       id: "nbfc-3",

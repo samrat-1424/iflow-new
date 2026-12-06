@@ -19,7 +19,7 @@ const getShortDesc = (slug: string, metaDesc?: string): string => {
     "loan-management-lms": "Automate servicing, repayment lifecycle, and real-time ledger management.",
     "bicri": "Unlock deep analytics, operational business intelligence, and risk insights.",
     "bnpl-product-suite": "Deploy instant credit models and flexible buy-now-pay-later checkouts.",
-    "msme-and-agri-tech-on-boarding-journeys": "Digitize complex rural, MSME, and agri-focused onboarding routes.",
+    "customer-onboarding-journey": "Digitize complex rural, MSME, and agri-focused onboarding routes.",
     "collection": "Power intelligence-driven recovery journeys and customer repayment routes.",
     "on-boarding-journey": "Ensure seamless digital KYC, verification, and onboarding flows."
   };

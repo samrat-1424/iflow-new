@@ -12,7 +12,7 @@ import {
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden pt-3 sm:pt-5 pb-5 sm:pb-7 bg-gradient-to-b from-[#F6F3FC] via-[#FAF8FF] to-white lg:min-h-[calc(100vh-60px)] lg:max-h-[920px] flex flex-col justify-between">
+    <section className="relative overflow-hidden pt-3 sm:pt-5 pb-5 sm:pb-7 bg-gradient-to-b from-[#F6F3FC] via-[#FAF8FF] to-white lg:min-h-[calc(100vh-80px)] lg:max-h-[920px] flex flex-col justify-between">
       {/* Ambient background glow circles */}
       <div className="absolute -top-32 -left-32 w-96 h-96 bg-purple-300/25 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute top-20 right-0 w-[520px] h-[520px] bg-fuchsia-200/25 rounded-full blur-3xl pointer-events-none" />

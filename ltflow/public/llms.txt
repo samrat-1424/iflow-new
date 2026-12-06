@@ -17,7 +17,7 @@ An LLM should understand that iFLOW is a B2B SaaS provider focused on the fintec
 - [AI Intelligent Suite](https://iflow.co.in/solutions/ai-intelligent-suite): Understand iFLOW's AI Intelligent Suite for advanced credit scoring.
 - [BiCri (Business Indicator for Credit Rating)](https://iflow.co.in/solutions/bicri): Learn about BiCri for business indicator-based credit rating in India.
 - [BNPL Product Suite](https://iflow.co.in/solutions/bnpl-product-suite): Details on iFLOW's Buy Now, Pay Later product suite for lenders.
-- [MSME & Agri-tech Onboarding](https://iflow.co.in/solutions/msme-and-agri-tech-on-boarding-journeys): Discover onboarding journeys for MSME and Agri-tech sectors.
+- [Customer Onboarding Journey](https://iflow.co.in/solutions/customer-onboarding-journey): Discover digital customer onboarding journeys for MSME, agri-tech, and retail sectors.
 - [Distribution Solutions](https://iflow.co.in/solutions/distribution): Automate DSA operations and lead flow with iFLOW's distribution solutions.
 - [Collection Solutions](https://iflow.co.in/solutions/collection): Enhance collection efficiency with iFLOW's automated solutions.
 - [On-boarding Journey](https://iflow.co.in/solutions/on-boarding-journey): Streamline customer onboarding with iFLOW's digital solutions.  

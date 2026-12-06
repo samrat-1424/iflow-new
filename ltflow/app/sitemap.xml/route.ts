@@ -25,7 +25,7 @@ export async function GET() {
     { url: `${baseUrl}/solutions/loan-management-lms`, lastModified: releaseDate, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/solutions/bicri`, lastModified: releaseDate, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/solutions/bnpl-product-suite`, lastModified: releaseDate, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/solutions/msme-and-agri-tech-on-boarding-journeys`, lastModified: releaseDate, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/solutions/customer-onboarding-journey`, lastModified: releaseDate, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/solutions/collection`, lastModified: releaseDate, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/solutions/on-boarding-journey`, lastModified: releaseDate, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/solutions/ai-intelligent-suite`, lastModified: releaseDate, changeFrequency: "monthly", priority: 0.8 },

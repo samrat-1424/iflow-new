@@ -310,10 +310,10 @@ const TopBar = ({
   };
 
   return (
-    <header className={`max-w-7xl mx-auto px-6 md:px-10 lg:px-14 ${isTransparent ? "py-4 sm:py-5" : "py-3 sm:py-3.5"} bg-transparent flex items-center justify-between relative overflow-visible`}>
+    <header className="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 h-16 md:h-20 bg-transparent flex items-center justify-between relative overflow-visible">
       {/* Logo - only iFLOW image logo directly, no white badge */}
       <Link href="/" className="inline-flex items-center">
-        <div className="relative w-32 h-8 sm:w-36 sm:h-9 cursor-pointer">
+        <div className="relative w-36 h-10 md:w-44 md:h-[50px] cursor-pointer">
           <Image
             src={isTransparent ? "/hero/logo-white.png" : "/hero/logo.png"}
             alt="iFLOW Logo"
@@ -514,7 +514,7 @@ const TopBar = ({
       <div className="hidden md:block">
         <Link href="/book-a-demo" rel="noopener noreferrer">
           <button
-            className="cursor-pointer text-white text-sm font-semibold px-5.5 py-2 rounded-full bg-gradient-to-r from-[#623f99] to-[#9a3f91] hover:opacity-95 hover:shadow-lg shadow-md transition-all duration-200 hover:scale-[1.02]"
+            className="cursor-pointer text-white text-sm font-semibold px-6 py-2.5 rounded-full bg-gradient-to-r from-[#623f99] to-[#9a3f91] hover:opacity-95 hover:shadow-lg shadow-md transition-all duration-200 hover:scale-[1.02]"
           >
             Book a Demo
           </button>

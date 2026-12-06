@@ -118,8 +118,8 @@ export const RESOURCE_INDUSTRIES: Record<string, ResourceIndustry> = {
     ],
     solutions: [
       {
-        title: "MSME & Agri Onboarding",
-        slug: "msme-and-agri-tech-on-boarding-journeys",
+        title: "Customer Onboarding Journey",
+        slug: "customer-onboarding-journey",
         blurb:
           "Digitize rural, MSME and agri borrowing journeys with seamless workflows.",
         icon: Tractor,
@@ -173,8 +173,8 @@ export const RESOURCE_INDUSTRIES: Record<string, ResourceIndustry> = {
     ],
     solutions: [
       {
-        title: "MSME & Agri Onboarding",
-        slug: "msme-and-agri-tech-on-boarding-journeys",
+        title: "Customer Onboarding Journey",
+        slug: "customer-onboarding-journey",
         blurb:
           "Digitize rural, MSME and agri borrowing journeys with offline-first capabilities.",
         icon: Tractor,

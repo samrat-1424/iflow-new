@@ -265,10 +265,15 @@ export default function SectionRenderer({ section, solution, solutionSlug, index
     }
   }
 
-  // MSME and Agri Tech On-Boarding Journeys: Revamp "PRODUCT USE CASES" into alternating showcase pillars like LOS Connected Origination Layer
+  // Customer Onboarding Journey: Revamp "PRODUCT USE CASES" into alternating showcase pillars like LOS Connected Origination Layer
+  const customerOnboardingSlugs = new Set([
+    "customer-onboarding-journey",
+    "customer-onboarding-journeys",
+    "msme-and-agri-tech-on-boarding-journeys",
+  ]);
   const isMsmeSolution =
-    solutionSlug === "msme-and-agri-tech-on-boarding-journeys" ||
-    solution?.slug === "msme-and-agri-tech-on-boarding-journeys";
+    customerOnboardingSlugs.has(String(solutionSlug || "").toLowerCase()) ||
+    customerOnboardingSlugs.has(String(solution?.slug || "").toLowerCase());
 
   if (isMsmeSolution && section.__component === "solution.feature-section") {
     const isUseCaseItem =

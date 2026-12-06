@@ -32,9 +32,9 @@ const SOLUTION_SEO_MAP: Record<string, { title: string; description: string }> =
     title: "Buy Now Pay Later (BNPL) Platform & Software | Iflow",
     description: "Launch and manage Buy Now Pay Later products with iflow's end-to-end BNPL suite, featuring flexible repayment structures, merchant integrations, and real-time credit decisions, all in one place.",
   },
-  "msme-and-agri-tech-on-boarding-journeys": {
-    title: "MSME & Agri Lending Onboarding Solutions | Iflow",
-    description: "Simplify borrower onboarding for MSME and agri lending with iflow. Our digital onboarding journeys are designed to serve underserved segments faster, with minimal friction and full compliance.",
+  "customer-onboarding-journey": {
+    title: "Customer Onboarding Journey Solutions | Iflow",
+    description: "Simplify borrower onboarding across MSME, agri, and retail lending with iflow. Our digital customer onboarding journeys are designed to serve borrowers faster, with minimal friction and full compliance.",
   },
   "collection": {
     title: "Loan Collection Management Software | Iflow",
@@ -137,6 +137,13 @@ export default async function SolutionDetailPage({ params }: SolutionDetailPageP
   const resolvedParams = (await params) as { slug: string };
   if (resolvedParams.slug === "ai-ml-score-models") {
     redirect("/solutions/ai-intelligent-suite");
+  }
+  if (
+    resolvedParams.slug === "msme-and-agri-tech-on-boarding-journeys" ||
+    resolvedParams.slug === "Customer-Onboarding-Journeys" ||
+    resolvedParams.slug === "customer-onboarding-journeys"
+  ) {
+    redirect("/solutions/customer-onboarding-journey");
   }
   const solution = await fetchSolution(resolvedParams.slug);
   if (!solution) return notFound();

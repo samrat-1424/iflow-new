@@ -15,7 +15,11 @@ import BicriView from "@/components/sections/BicriView";
 import LoanOriginationLosView from "@/components/sections/LoanOriginationLosView";
 import LoanManagementLmsView from "@/components/sections/LoanManagementLmsView";
 import DistributionView from "@/components/sections/DistributionView";
+import CollectionView from "@/components/sections/CollectionView";
+import CustomerOnboardingView from "@/components/sections/CustomerOnboardingView";
 import DsaView from "@/components/sections/DsaView";
+import BnplProductSuiteView from "@/components/sections/BnplProductSuiteView";
+import ApiServicesView from "@/components/sections/ApiServicesView";
 import DigitalApplicationJourney from "@/components/sections/DigitalApplicationJourney";
 import LmsDisbursementSection from "@/components/sections/LmsDisbursementSection";
 import ApiSecurityGovernanceSection from "@/components/sections/ApiSecurityGovernanceSection";
@@ -95,9 +99,9 @@ function getSolutionHeroConfig(slug: string, solution: Solution): SolutionHeroCo
     return {
       tag: "LOAN ORIGINATION SYSTEM",
       name: "Loan Origination System",
-      titlePrefix: "Accelerate customer onboarding with our",
+      titlePrefix: "360°",
       titleGradient: "Loan Origination System",
-      titleSuffix: "",
+      titleSuffix: "for Banks and NBFCs",
       description:
         "Connect application journeys, document management, OCR, bureau and banking analysis, fraud checks, AI-driven scoring, and configurable business rules in a unified workflow.",
       stats: [
@@ -125,9 +129,9 @@ function getSolutionHeroConfig(slug: string, solution: Solution): SolutionHeroCo
     return {
       tag: "LOAN MANAGEMENT SYSTEM",
       name: "Loan Management System",
-      titlePrefix: "Streamline your loan lifecycle with our",
+      titlePrefix: "",
       titleGradient: "Loan Management System",
-      titleSuffix: "",
+      titleSuffix: "for End-to-End Loan Servicing",
       description:
         "Manage loan disbursement, repayment schedules, account servicing, payment processing, reconciliation, and collections through a configurable platform built for banks and NBFCs.",
       stats: [
@@ -301,15 +305,15 @@ function getSolutionHeroConfig(slug: string, solution: Solution): SolutionHeroCo
     };
   }
 
-  if (s === "on-boarding-journey") {
+  if (s === "on-boarding-journey" || s === "api-services") {
     return {
-      tag: "API SERVICES & ONBOARDING",
+      tag: "API SERVICES & INTEGRATION PLATFORM",
       name: "API Services",
-      titlePrefix: "Deliver frictionless onboarding with",
-      titleGradient: "Powerful API Services",
+      titlePrefix: "Connect, verify and automate your",
+      titleGradient: "financial ecosystem.",
       titleSuffix: "",
       description:
-        "Deliver a smooth borrower experience with iFLOW's digital onboarding platform and lending API services. Integrate KYC, bureau checks, and loan flows in days.",
+        "Power digital lending with API-driven connectivity. iFLOW helps banks, NBFCs and fintech companies integrate identity verification, financial data, document processing, digital signing and lending workflows.",
       stats: [
         { value: "< 45 sec", label: "KYC COMPLETION" },
         { value: "150+", label: "INTEGRATED APIS" },
@@ -351,15 +355,19 @@ function getSolutionHeroConfig(slug: string, solution: Solution): SolutionHeroCo
     };
   }
 
-  if (s === "msme-and-agri-tech-on-boarding-journeys") {
+  if (
+    s === "customer-onboarding-journey" ||
+    s === "customer-onboarding-journeys" ||
+    s === "msme-and-agri-tech-on-boarding-journeys"
+  ) {
     return {
-      tag: "MSME & AGRI ONBOARDING",
-      name: "MSME & Agri Onboarding",
-      titlePrefix: "Simplify borrower journeys for",
-      titleGradient: "MSME & Agri Lending",
-      titleSuffix: "",
+      tag: "CUSTOMER ONBOARDING JOURNEY",
+      name: "Customer Onboarding Journey",
+      titlePrefix: "Digital",
+      titleGradient: "Customer Onboarding Journeys",
+      titleSuffix: "for Every Loan Product.",
       description:
-        "Digital onboarding journeys designed to serve underserved segments faster, with minimal friction, vernacular interfaces, and full regulatory compliance.",
+        "Deliver customised digital loan application experiences for MSME, Agri, Retail and other lending products. Choose professionally built journeys from iFLOW—or create your own using a flexible, component-based journey builder.",
       stats: [
         { value: "100%", label: "PAPERLESS IN FIELD" },
         { value: "Vernacular", label: "MULTI-LANGUAGE FLOW" },
@@ -772,8 +780,17 @@ export default function SolutionDetail({ solution }: { solution: Solution | null
         <LoanManagementLmsView solution={solution} />
       ) : solution.slug === "distribution" ? (
         <DistributionView solution={solution} />
+      ) : solution.slug === "collection" || solution.slug === "collections" ? (
+        <CollectionView solution={solution} />
+      ) : String(solution.slug || "").toLowerCase() === "customer-onboarding-journey" ||
+        String(solution.slug || "").toLowerCase() === "customer-onboarding-journeys" ? (
+        <CustomerOnboardingView solution={solution} />
       ) : solution.slug === "dsa" || solution.slug === "dsa-management-system" ? (
         <DsaView solution={solution} />
+      ) : solution.slug === "bnpl-product-suite" ? (
+        <BnplProductSuiteView solution={solution} />
+      ) : solution.slug === "on-boarding-journey" || solution.slug === "api-services" ? (
+        <ApiServicesView solution={solution} />
       ) : (
         <>
           {(solution.slug === "ai-based-bre" || solution.slug === "bre" || solution.slug === "business-rules-engine") && (
