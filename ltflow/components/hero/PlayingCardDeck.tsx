@@ -64,8 +64,8 @@ export default function PlayingCardDeck({
       "Tripartite Reconciliation",
       "RBI 2025 Audit Trail",
     ]),
-    footerLeft: isAiMl ? "ISO 27001 & SOC-2" : isPoolBuyout ? "Direct Assignment & PTC" : "Enterprise Tenant Security",
-    footerRight: isAiMl ? "Automated Decisioning" : isPoolBuyout ? "RBI & Audit Compliant" : "RBI & SOC-2",
+    footerLeft: isPoolBuyout ? "Direct Assignment & PTC" : "Enterprise Tenant Security",
+    footerRight: isAiMl ? "Automated Decisioning" : isPoolBuyout ? "RBI & Audit Compliant" : "",
   };
 
   // ── 3D Card Flourish State ─────────────────────────────────────────────────
@@ -405,9 +405,11 @@ export default function PlayingCardDeck({
                 {mainCard.footerLeft}
               </span>
             </div>
-            <span className="font-mono text-[11px] text-[#623f99] font-bold">
-              {mainCard.footerRight}
-            </span>
+            {mainCard.footerRight && (
+              <span className="font-mono text-[11px] text-[#623f99] font-bold">
+                {mainCard.footerRight}
+              </span>
+            )}
           </div>
         </div>
       </div>

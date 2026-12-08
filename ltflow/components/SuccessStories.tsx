@@ -79,7 +79,7 @@ const stories: Story[] = [
   {
     id: 8,
     client: "Marsh Proptech",
-    person: "Khushal Kadakia",
+    person: "Pramod",
     area: "Financial API Integration",
     category: "Delivery",
     quote: "iFLOW's API services helped us streamline our financial processes through secure integrations and automation. The implementation improved operational efficiency and reduced manual intervention significantly.",
@@ -87,7 +87,7 @@ const stories: Story[] = [
   {
     id: 9,
     client: "Saveo",
-    person: "Amit Kumar – CEO",
+    person: "Abhijit – CEO",
     area: "Healthcare Finance API Services",
     category: "Acquisition",
     quote: "The API-driven architecture provided by iFLOW enabled us to strengthen our healthcare financing ecosystem. Their integration capabilities helped us automate critical financial verification processes.",

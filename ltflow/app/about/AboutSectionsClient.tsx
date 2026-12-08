@@ -51,8 +51,8 @@ export default function AboutSections() {
           {/* Breadcrumb */}
          
           {/* Eyebrow */}
-          <p className="text-xs font-bold tracking-widest text-[#9a3f91] uppercase mb-4">
-            About iFLOW
+          <p className="text-xs font-bold tracking-widest text-[#9a3f91] mb-4">
+            ABOUT iFLOW
           </p>
 
           {/* Main Heading with Gradient Highlight */}

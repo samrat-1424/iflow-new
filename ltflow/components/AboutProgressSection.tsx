@@ -31,8 +31,8 @@ export default function AboutProgressSection() {
             {/* Eyebrow */}
             <div className="flex items-center gap-2.5 mb-4">
               <span className="w-5 h-[2px] bg-[#E06D53]" />
-              <span className="text-[11px] font-bold tracking-[0.22em] uppercase text-[#9a3f91] font-mono">
-                ABOUT IFLOW
+              <span className="text-[11px] font-bold tracking-[0.22em] text-[#9a3f91] font-mono">
+                ABOUT iFLOW
               </span>
             </div>
 

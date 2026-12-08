@@ -3,22 +3,246 @@
 import React from "react";
 import Link from "next/link";
 import { SOLUTION_THEME } from "@/utils/solutionTheme";
-import BreDualModesSection from "@/components/sections/BreDualModesSection";
-import BreRuleStudioSection from "@/components/sections/BreRuleStudioSection";
 import {
   ArrowRight,
   Check,
-  CheckCircle2,
-  Code2,
-  GitFork,
+  Layers,
   ShieldCheck,
   Sparkles,
-  Layers,
-  BarChart3,
-  FileCode,
-  AlertCircle,
   Zap,
 } from "lucide-react";
+
+interface ScoreLayer {
+  index: string;
+  tag: string;
+  title: string;
+  description: string;
+  bullets: string[];
+}
+
+const FIVE_SCORE_LAYERS: ScoreLayer[] = [
+  {
+    index: "01",
+    tag: "RISK",
+    title: "AI Credit Risk Score",
+    description:
+      "Predicts the probability of a borrower defaulting within a defined performance window. It evaluates relevant historical, behavioural, and financial information to assess delinquency likelihood, including outcomes such as 90+ DPD where that is the defined target.",
+    bullets: [
+      "Compare relative risk and identify applications requiring additional review",
+      "Support approve, review, or reject pathways according to lender policy",
+      "Segment applicants and strengthen portfolio-level risk monitoring",
+    ],
+  },
+  {
+    index: "02",
+    tag: "CREDITWORTHINESS",
+    title: "LT Credit Score",
+    description:
+      "Assesses overall creditworthiness using bureau information and relevant internal credit behaviour. It helps evaluate an applicant's established profile against lender-defined risk grades, eligibility criteria, and underwriting requirements.",
+    bullets: [
+      "Apply configurable credit policy thresholds and risk grades",
+      "Review historical credit patterns and internal repayment behaviour",
+      "Combine outputs with approved checks and business rules",
+    ],
+  },
+  {
+    index: "03",
+    tag: "ALTERNATIVE DATA",
+    title: "LT Social Score",
+    description:
+      "Uses relevant behavioural, demographic, and alternative indicators to complement conventional assessment, particularly for thin-file, new-to-credit, MSME, and other underserved segments.",
+    bullets: [
+      "Use only relevant, lawfully sourced information subject to consent and policy",
+      "Add permitted financial patterns and behavioural indicators to underwriting",
+      "Never assume social-media surveillance or sensitive attributes",
+    ],
+  },
+  {
+    index: "04",
+    tag: "PROPENSITY",
+    title: "AI Decile Score",
+    description:
+      "Estimates a customer's likelihood of converting into a loan borrower. A configurable decile framework groups customers into ten segments so sourcing teams can compare conversion potential and focus follow-up.",
+    bullets: [
+      "Prioritise leads and segment campaigns by predicted propensity",
+      "Allocate acquisition effort and evaluate funnel quality",
+      "Ranking direction is explicitly configured for each deployment",
+    ],
+  },
+  {
+    index: "05",
+    tag: "AFFORDABILITY",
+    title: "AI Loan Amount Prediction Score",
+    description:
+      "Recommends a suitable loan amount range using relevant risk and affordability indicators, alongside eligibility checks and credit policy—not in place of them.",
+    bullets: [
+      "Illustrative bands: below ₹50,000, ₹50,000–₹1,00,000, ₹1,00,000–₹2,50,000",
+      "Align proposed exposure with affordability and risk indicators",
+      "Higher bands and product limits remain lender-configured",
+    ],
+  },
+];
+
+const WORKFLOW_STEPS = [
+  {
+    num: "01",
+    title: "Data ingestion",
+    desc: "Bring in relevant bureau, application, repayment, income, employment, and other permitted sources.",
+  },
+  {
+    num: "02",
+    title: "Data preparation",
+    desc: "Validate, standardise, and prepare relevant inputs.",
+  },
+  {
+    num: "03",
+    title: "Score generation",
+    desc: "Apply the model designed for the intended decision objective.",
+  },
+  {
+    num: "04",
+    title: "Decision support",
+    desc: "Present outputs and indicators to the configured decision process.",
+  },
+  {
+    num: "05",
+    title: "Policy evaluation",
+    desc: "Apply lender thresholds, eligibility criteria, and business rules.",
+  },
+  {
+    num: "06",
+    title: "Decision routing",
+    desc: "Support STP, additional review, or manual underwriting.",
+  },
+  {
+    num: "07",
+    title: "Monitoring",
+    desc: "Track outcomes and review model performance where implemented.",
+  },
+];
+
+const WORKFLOW_INPUTS = [
+  "Bureau data",
+  "Loan history",
+  "Income & employment",
+  "Permitted indicators",
+];
+
+const WORKFLOW_OUTPUTS = [
+  "BRE / policy",
+  "STP / STR",
+  "Manual review",
+  "Audit record",
+];
+
+const SYSTEM_CONNECTIVITY_INPUTS = [
+  "LOS Applications",
+  "LMS Repayment Tape",
+  "Credit Bureaus & AA",
+  "Trade & POS Data",
+];
+
+const SYSTEM_CONNECTIVITY_OUTPUTS = [
+  "Scoring REST APIs",
+  "Policy Thresholds",
+  "Underwriting Queues",
+  "Monitoring Feeds",
+];
+
+const GOVERNANCE_CONTROLS = [
+  "Appropriate and permitted data use",
+  "Model validation and performance review",
+  "Configurable lender policy and authority",
+  "Traceable inputs and decisions where implemented",
+  "Fairness and bias assessment where applicable",
+  "Human review and escalation",
+];
+
+const BUSINESS_VALUE_POINTS = [
+  {
+    num: "01",
+    text: "Distinguish applicants by estimated repayment risk",
+  },
+  {
+    num: "02",
+    text: "Bring relevant indicators into underwriting",
+  },
+  {
+    num: "03",
+    text: "Prioritise acquisition outreach",
+  },
+  {
+    num: "04",
+    text: "Support suitable amount recommendations",
+  },
+  {
+    num: "05",
+    text: "Execute configured policy consistently",
+  },
+  {
+    num: "06",
+    text: "Assess relevant segments differently",
+  },
+];
+
+const RISK_TREND_BARS = [42, 48, 44, 56, 50, 66, 62];
+
+interface HubDiagramProps {
+  leftItems: string[];
+  rightItems: string[];
+  centerTitle: string;
+  centerSub: string;
+}
+
+function AiIntegrationHub({
+  leftItems,
+  rightItems,
+  centerTitle,
+  centerSub,
+}: HubDiagramProps) {
+  return (
+    <div className="rounded-3xl border border-purple-100/90 bg-gradient-to-br from-[#faf8fd] via-white to-purple-50/60 p-5 sm:p-7 shadow-lg shadow-purple-950/5">
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+        {/* Inputs */}
+        <div className="sm:col-span-4 space-y-2.5">
+          {leftItems.map((label) => (
+            <div
+              key={label}
+              className="px-3.5 py-2.5 rounded-xl bg-white border border-purple-100 text-xs font-semibold text-[#0a1f44] text-center shadow-2xs"
+            >
+              {label}
+            </div>
+          ))}
+        </div>
+
+        {/* Center AI Layer */}
+        <div className="sm:col-span-4 flex items-center justify-center py-2">
+          <div className="w-36 h-36 rounded-full bg-gradient-to-br from-[#3B1259] via-[#501c78] to-[#2d0b47] text-white flex flex-col items-center justify-center text-center p-4 shadow-xl shadow-purple-950/25 ring-8 ring-purple-100/80">
+            <Sparkles className="w-4 h-4 text-purple-200 mb-1.5" />
+            <span className="text-xs sm:text-sm font-extrabold leading-tight">
+              {centerTitle}
+            </span>
+            <span className="text-[10px] text-purple-200/85 mt-1 leading-tight">
+              {centerSub}
+            </span>
+          </div>
+        </div>
+
+        {/* Outputs */}
+        <div className="sm:col-span-4 space-y-2.5">
+          {rightItems.map((label) => (
+            <div
+              key={label}
+              className="px-3.5 py-2.5 rounded-xl bg-white border border-purple-100 text-xs font-semibold text-[#0a1f44] text-center shadow-2xs"
+            >
+              {label}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function AiCreditScoreView() {
   return (
@@ -27,12 +251,12 @@ export default function AiCreditScoreView() {
       style={{ fontFamily: "var(--font-poppins), sans-serif" }}
     >
       {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 1: HERO — AI-Based Business Rule Engine & BRE Control Centre
+          SECTION 1: HERO — Smarter Credit Decisions Start with Better Intelligence
           ═══════════════════════════════════════════════════════════════════════ */}
       <section
-        id="bre-hero"
-        aria-labelledby="bre-hero-heading"
-        className="relative pt-28 pb-20 lg:pt-32 lg:pb-24 px-6 sm:px-8 lg:px-16 bg-gradient-to-br from-[#faf8fd] via-white to-purple-50/60 border-b border-purple-100/80 overflow-hidden"
+        id="ai-credit-score-hero"
+        aria-labelledby="ai-credit-score-heading"
+        className="relative pt-10 pb-16 lg:pt-14 lg:pb-20 px-6 sm:px-8 lg:px-16 bg-gradient-to-br from-[#faf8fd] via-white to-purple-50/60 border-b border-purple-100/80 overflow-hidden"
       >
         <div
           aria-hidden="true"
@@ -40,241 +264,126 @@ export default function AiCreditScoreView() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-24 w-[420px] h-[420px] rounded-full bg-fuchsia-100/35 blur-[120px]"
+          className="pointer-events-none absolute -bottom-24 -left-20 w-[400px] h-[400px] rounded-full bg-[#9a3f91]/10 blur-[120px]"
         />
 
         <div className={`${SOLUTION_THEME.layout.container} relative z-10`}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Copy Column */}
-            <div className="lg:col-span-5 space-y-6">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#623f99]">
-                AI-POWERED CREDIT DECISIONING
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-6 space-y-6">
+              <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#623f99]">
+                AI-POWERED CREDIT INTELLIGENCE
               </span>
 
               <h1
-                id="bre-hero-heading"
+                id="ai-credit-score-heading"
                 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0a1f44] tracking-tight leading-[1.15]"
               >
-                AI-Based Business Rule Engine for{" "}
+                Smarter Credit Decisions Start with{" "}
                 <span className="bg-gradient-to-r from-[#623f99] to-[#9a3f91] bg-clip-text text-transparent">
-                  Intelligent Credit Decisioning
+                  Better Intelligence
                 </span>
               </h1>
 
               <p className={SOLUTION_THEME.typography.bodyText}>
-                Configure credit policies, automate underwriting workflows, calculate loan
-                eligibility, and evaluate applications using a flexible rule engine designed for
-                banks and NBFCs.
+                Evaluate creditworthiness, understand repayment risk, identify high-potential
+                borrowers, and recommend appropriate loan amounts using specialised AI-driven credit
+                scores. Support faster, more consistent, and more informed lending decisions across
+                customer segments.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="/book-a-demo"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#623f99] to-[#9a3f91] text-white font-bold text-xs sm:text-sm shadow-lg shadow-purple-950/20 hover:opacity-95 transition-opacity"
                 >
-                  <span>Request a BRE Demo</span>
+                  <span>Book a Demo</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
-                  href="#policy-operationalised"
+                  href="#five-scores"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-purple-200 text-[#0a1f44] font-semibold text-xs sm:text-sm hover:border-[#623f99] hover:text-[#623f99] transition-colors shadow-2xs"
                 >
-                  <span>Explore capabilities</span>
+                  <span>Explore Our Five Scores</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
-
-              <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-600 font-medium">
-                {[
-                  "No-code configuration",
-                  "Automated evaluation",
-                  "Explainable outcomes",
-                ].map((pt) => (
-                  <div key={pt} className="flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-emerald-600 stroke-[2.6]" />
-                    <span>{pt}</span>
-                  </div>
-                ))}
-              </div>
             </div>
 
-            {/* Right BRE Control Centre Console */}
-            <div className="lg:col-span-7">
-              <div className="rounded-3xl bg-white border border-purple-200/80 shadow-2xl shadow-purple-950/15 overflow-hidden">
-                {/* Window Bar */}
-                <div className="px-5 py-3 border-b border-purple-100 bg-[#fcfaff] flex items-center justify-between text-[11px]">
+            {/* Right Interactive-Style Credit Intelligence Dashboard Card */}
+            <div className="lg:col-span-6">
+              <div className="rounded-3xl border border-purple-200/80 bg-white p-5 sm:p-7 shadow-2xl shadow-purple-950/10 space-y-5">
+                {/* Card Header */}
+                <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-100">
                   <div className="flex items-center gap-2">
-                    <span className="text-slate-400">•••</span>
-                    <span className="font-semibold text-slate-600">BRE Control Centre</span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
+                      CREDIT INTELLIGENCE / APPLICATION 02841
+                    </span>
                   </div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#623f99] bg-purple-50 px-2.5 py-1 rounded-full border border-purple-100">
                     ILLUSTRATIVE DATA
                   </span>
                 </div>
 
-                {/* Inner Split */}
-                <div className="grid grid-cols-12">
-                  {/* Dark Sidebar */}
-                  <div className="col-span-4 sm:col-span-3 bg-[#240a37] text-white p-3.5 space-y-3">
-                    <span className="text-xs font-extrabold tracking-tight block px-1">iFLOW</span>
-                    <div className="space-y-1 text-[10px]">
-                      {[
-                        { label: "Dashboard", active: true },
-                        { label: "Partners", active: false },
-                        { label: "Products", active: false },
-                        { label: "Variables", active: false },
-                        { label: "Rules", active: false },
-                        { label: "Conditions", active: false },
-                        { label: "Actions", active: false },
-                        { label: "Applications", active: false },
-                        { label: "Activity logs", active: false },
-                      ].map((nav) => (
-                        <div
-                          key={nav.label}
-                          className={`px-2 py-1.5 rounded-md truncate ${
-                            nav.active
-                              ? "bg-white/15 text-white font-semibold"
-                              : "text-purple-200/70"
-                          }`}
-                        >
-                          {nav.label}
-                        </div>
-                      ))}
+                {/* Top Metric Panels */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="rounded-2xl border border-slate-200/80 bg-[#faf8fd]/70 p-4 space-y-2.5">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                      RISK ASSESSMENT
+                    </span>
+                    <div className="text-lg sm:text-xl font-extrabold text-[#0a1f44] leading-tight">
+                      Low-moderate
                     </div>
+                    <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                      <div className="h-full w-2/5 rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-[#9a3f91]" />
+                    </div>
+                    <span className="text-[11px] text-slate-500 block">
+                      Configurable threshold
+                    </span>
                   </div>
 
-                  {/* Main Control Pane */}
-                  <div className="col-span-8 sm:col-span-9 p-4 sm:p-5 bg-[#fcfaff] space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 block">
-                          DECISION OPERATIONS
-                        </span>
-                        <h2 className="text-sm sm:text-base font-bold text-[#0a1f44]">
-                          Good morning, Credit Team
-                        </h2>
-                      </div>
-                      <span className="w-6 h-6 rounded-full bg-purple-100 text-[#623f99] text-[10px] font-bold flex items-center justify-center">
-                        C
-                      </span>
+                  <div className="rounded-2xl border border-slate-200/80 bg-[#faf8fd]/70 p-4 space-y-2">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                      RECOMMENDED RANGE
+                    </span>
+                    <div className="text-lg sm:text-xl font-extrabold text-[#0a1f44] leading-tight">
+                      ₹1.0L–₹2.5L
                     </div>
-
-                    {/* 7-Step Flow Strip */}
-                    <div className="flex flex-wrap items-center gap-1.5 bg-white border border-purple-100 rounded-xl p-2 text-[9px]">
-                      {[
-                        { n: "1", l: "Partner", active: false },
-                        { n: "2", l: "Product", active: false },
-                        { n: "3", l: "Variables", active: false },
-                        { n: "4", l: "Rules", active: false },
-                        { n: "5", l: "Conditions", active: false },
-                        { n: "6", l: "Actions", active: false },
-                        { n: "7", l: "Execute", active: true },
-                      ].map((step) => (
-                        <span
-                          key={step.n}
-                          className={`px-2 py-1 rounded-lg font-medium ${
-                            step.active
-                              ? "bg-[#623f99] text-white font-bold"
-                              : "text-slate-500 bg-[#faf8fd]"
-                          }`}
-                        >
-                          {step.n} {step.l}
-                        </span>
-                      ))}
-                    </div>
-
-                    {/* 4 KPI Strip */}
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      {[
-                        { v: "08", l: "Configured partners" },
-                        { v: "24", l: "Lending products" },
-                        { v: "142", l: "Active rules" },
-                        { v: "1,248", l: "Evaluations" },
-                      ].map((kpi) => (
-                        <div
-                          key={kpi.l}
-                          className="p-2.5 rounded-xl bg-white border border-purple-100 shadow-2xs"
-                        >
-                          <span className="text-base font-extrabold text-[#0a1f44] block">
-                            {kpi.v}
-                          </span>
-                          <span className="text-[9px] text-slate-400 block truncate">{kpi.l}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Recent Applications + System Readiness */}
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                      <div className="sm:col-span-7 rounded-xl bg-white border border-purple-100 p-3 space-y-2">
-                        <div className="flex justify-between text-[10px] font-bold text-[#0a1f44]">
-                          <span>Recent applications</span>
-                          <span className="text-[#623f99]">View all</span>
-                        </div>
-                        <div className="space-y-1.5 text-[10px]">
-                          {[
-                            {
-                              id: "BRE-1048",
-                              prod: "MSME Growth",
-                              status: "Approved",
-                              cls: "bg-emerald-50 text-emerald-700",
-                            },
-                            {
-                              id: "BRE-1047",
-                              prod: "Business Loan",
-                              status: "Review",
-                              cls: "bg-amber-50 text-amber-700",
-                            },
-                            {
-                              id: "BRE-1046",
-                              prod: "Personal Loan",
-                              status: "Approved",
-                              cls: "bg-emerald-50 text-emerald-700",
-                            },
-                            {
-                              id: "BRE-1045",
-                              prod: "LAP",
-                              status: "Rejected",
-                              cls: "bg-rose-50 text-rose-600",
-                            },
-                          ].map((r) => (
-                            <div
-                              key={r.id}
-                              className="flex items-center justify-between py-1 border-t border-slate-100"
-                            >
-                              <span className="font-mono font-bold text-[#0a1f44]">{r.id}</span>
-                              <span className="text-slate-500">{r.prod}</span>
-                              <span className={`px-2 py-0.5 rounded-full font-semibold ${r.cls}`}>
-                                • {r.status}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="sm:col-span-5 rounded-xl bg-white border border-purple-100 p-3 flex flex-col justify-between space-y-2">
-                        <span className="text-[10px] font-bold text-[#0a1f44]">
-                          System readiness
-                        </span>
-                        <div className="space-y-1.5 text-[10px]">
-                          {[
-                            { l: "Rule configuration", s: "Ready", c: "text-emerald-700 bg-emerald-50" },
-                            { l: "AA connectivity", s: "Connected", c: "text-[#623f99] bg-purple-50" },
-                            { l: "Evaluation service", s: "Ready", c: "text-emerald-700 bg-emerald-50" },
-                          ].map((s) => (
-                            <div key={s.l} className="flex items-center justify-between gap-1">
-                              <span className="text-slate-600 truncate">{s.l}</span>
-                              <span className={`px-2 py-0.5 rounded-full font-semibold ${s.c}`}>
-                                • {s.s}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="py-1.5 px-2.5 rounded-lg bg-[#faf8fd] border border-purple-100 text-[10px] font-semibold text-[#623f99] text-center">
-                          Run readiness check →
-                        </div>
-                      </div>
-                    </div>
+                    <span className="text-[11px] text-slate-500 block pt-1">
+                      Subject to policy check
+                    </span>
                   </div>
+                </div>
+
+                {/* Repayment Risk Trend */}
+                <div className="rounded-2xl border border-slate-200/80 bg-white p-4 space-y-3">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                    REPAYMENT RISK TREND
+                  </span>
+                  <div className="flex items-end gap-2 h-20 pt-2" aria-hidden="true">
+                    {RISK_TREND_BARS.map((pct, idx) => (
+                      <div
+                        key={idx}
+                        className="flex-1 rounded-t-md bg-gradient-to-t from-[#623f99] to-[#9a3f91]/85 transition-all"
+                        style={{ height: `${pct}%` }}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {/* AI Decision Support Callout */}
+                <div className="rounded-2xl bg-purple-50/90 border border-purple-200/70 p-4 space-y-1">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#623f99] block">
+                    AI DECISION SUPPORT
+                  </span>
+                  <div className="flex items-center gap-2 text-sm font-bold text-[#0a1f44]">
+                    <Sparkles className="w-4 h-4 text-[#623f99] flex-shrink-0" />
+                    <span>Route for standard review</span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Affordability indicator and bureau profile are aligned. Verify declared income.
+                  </p>
                 </div>
               </div>
             </div>
@@ -283,67 +392,61 @@ export default function AiCreditScoreView() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 2: POLICY, OPERATIONALISED (3 Connected Flow Steps)
+          SECTION 2: FIVE SPECIALISED SCORES
+          "One Lending Journey. Five Layers of Credit Intelligence."
           ═══════════════════════════════════════════════════════════════════════ */}
       <section
-        id="policy-operationalised"
-        aria-labelledby="policy-ops-heading"
+        id="five-scores"
+        aria-labelledby="five-scores-heading"
         className={SOLUTION_THEME.layout.sectionLight}
       >
         <div className={SOLUTION_THEME.layout.container}>
-          <div className={SOLUTION_THEME.layout.headerWrapper}>
-            <span className={`${SOLUTION_THEME.typography.eyebrowLight} mb-4`}>
-              POLICY, OPERATIONALISED
+          <div className="max-w-3xl mb-12 sm:mb-14 space-y-4">
+            <span className={SOLUTION_THEME.typography.eyebrowLight}>
+              <Layers className="w-3.5 h-3.5 text-[#9a3f91]" />
+              FIVE SPECIALISED SCORES
             </span>
-            <h2 id="policy-ops-heading" className={SOLUTION_THEME.typography.h2Light}>
-              Turn Credit Policy Into{" "}
-              <span className="text-[#9a3f91]">Configurable Decision Logic</span>
+            <h2 id="five-scores-heading" className={SOLUTION_THEME.typography.h2Light}>
+              One Lending Journey.{" "}
+              <span className="bg-gradient-to-r from-[#623f99] to-[#9a3f91] bg-clip-text text-transparent">
+                Five Layers of Credit Intelligence.
+              </span>
             </h2>
-            <p className={`mt-3 ${SOLUTION_THEME.typography.subtitleLight}`}>
-              Bring complex parameters, conditions, scorecards, eligibility calculations, and approval
-              paths into one controlled framework.
+            <p className={SOLUTION_THEME.typography.subtitleLight}>
+              A lending decision requires more than one number. iFLOW&apos;s framework brings
+              distinct objectives together for underwriting, lead prioritisation, policy execution,
+              and decision support—while keeping each score&apos;s purpose clear.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative items-stretch">
-            {[
-              {
-                num: "01",
-                icon: Code2,
-                title: "Define the policy",
-                desc: "Set product parameters, thresholds, scoring logic, and approval requirements.",
-              },
-              {
-                num: "02",
-                icon: GitFork,
-                title: "Evaluate the application",
-                desc: "Validate data, execute applicable rules, calculate scores, and identify exceptions.",
-              },
-              {
-                num: "03",
-                icon: ShieldCheck,
-                title: "Produce the decision",
-                desc: "Return the configured outcome with context and controlled review routing.",
-              },
-            ].map((card) => {
-              const Icon = card.icon;
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
+            {FIVE_SCORE_LAYERS.map((layer, idx) => {
+              const colSpan = idx < 3 ? "md:col-span-2" : "md:col-span-3";
               return (
                 <div
-                  key={card.num}
-                  className="rounded-3xl border border-purple-100 bg-white p-7 sm:p-8 shadow-sm flex flex-col justify-between"
+                  key={layer.index}
+                  className={`${colSpan} rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-7 shadow-sm hover:shadow-xl hover:shadow-purple-950/10 hover:border-purple-300 transition-all duration-300 flex flex-col justify-between`}
                 >
-                  <div>
-                    <span className="text-[11px] font-mono font-bold text-slate-400 block mb-5">
-                      {card.num}
+                  <div className="space-y-3">
+                    <span className="text-[11px] font-mono font-bold uppercase tracking-[0.14em] text-[#623f99] block">
+                      {layer.index} / {layer.tag}
                     </span>
-                    <div className="w-11 h-11 rounded-xl bg-purple-50 border border-purple-200/70 flex items-center justify-center text-[#623f99] mb-5">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className={`${SOLUTION_THEME.typography.h3Card} text-lg mb-2`}>
-                      {card.title}
-                    </h3>
-                    <p className={SOLUTION_THEME.typography.bodySmall}>{card.desc}</p>
+                    <h3 className={SOLUTION_THEME.typography.h3Card}>{layer.title}</h3>
+                    <p className={SOLUTION_THEME.typography.bodySmall}>{layer.description}</p>
                   </div>
+
+                  <ul className="mt-6 pt-5 border-t border-purple-100/80 space-y-2.5">
+                    {layer.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx} className="flex items-start gap-2.5">
+                        <span className="w-4 h-4 rounded-full bg-purple-100 text-[#623f99] flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <Check className="w-2.5 h-2.5 stroke-[2.75]" />
+                        </span>
+                        <span className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                          {bullet}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               );
             })}
@@ -352,517 +455,225 @@ export default function AiCreditScoreView() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 3: ONE ENGINE · TWO MODES (Integrated BreDualModesSection)
-          ═══════════════════════════════════════════════════════════════════════ */}
-      <BreDualModesSection />
-
-      {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 4: SIGNATURE CAPABILITY (Integrated Interactive BreRuleStudioSection)
-          ═══════════════════════════════════════════════════════════════════════ */}
-      <BreRuleStudioSection />
-
-      {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 5: CONFIGURABLE ASSESSMENT (Risk Scorecard Breakdown)
+          SECTION 3: HOW IT WORKS
+          "From Borrower Data to Actionable Credit Intelligence"
           ═══════════════════════════════════════════════════════════════════════ */}
       <section
-        id="configurable-assessment"
-        aria-labelledby="scorecard-heading"
+        id="how-it-works"
+        aria-labelledby="how-it-works-heading"
+        className={SOLUTION_THEME.layout.sectionDark}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-[#7c3aed]/25 blur-[130px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-[#e51ede]/15 blur-[140px]"
+        />
+
+        <div className={`${SOLUTION_THEME.layout.container} relative z-10`}>
+          <div className="max-w-3xl mb-14 space-y-4">
+            <span className={SOLUTION_THEME.typography.eyebrowDark}>
+              HOW IT WORKS
+            </span>
+            <h2 id="how-it-works-heading" className={SOLUTION_THEME.typography.h2Dark}>
+              From Borrower Data to Actionable Credit Intelligence
+            </h2>
+            <p className={SOLUTION_THEME.typography.subtitleDark}>
+              A score supports lender decisioning; it does not automatically replace policy or
+              final credit approval.
+            </p>
+          </div>
+
+          <div className="relative pt-8 border-t border-white/15">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-6">
+              {WORKFLOW_STEPS.map((step) => (
+                <div key={step.num} className="relative space-y-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-fuchsia-300 ring-4 ring-purple-400/25" />
+                    <span className="text-[11px] font-mono font-bold text-purple-200 tracking-wider">
+                      {step.num}
+                    </span>
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold text-white leading-snug">
+                    {step.title}
+                  </h3>
+                  <p className="text-xs text-purple-100/80 leading-relaxed">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          SECTION 4: DECISIONING INTEGRATION
+          "Connect Credit Intelligence with the Lending Workflow"
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <section
+        id="decisioning-integration"
+        aria-labelledby="decisioning-integration-heading"
+        className={SOLUTION_THEME.layout.sectionLight}
+      >
+        <div className={SOLUTION_THEME.layout.container}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <span className={SOLUTION_THEME.typography.eyebrowLight}>
+                DECISIONING INTEGRATION
+              </span>
+
+              <h2 id="decisioning-integration-heading" className={SOLUTION_THEME.typography.h2Light}>
+                Connect Credit Intelligence with the Lending Workflow
+              </h2>
+
+              <p className={SOLUTION_THEME.typography.bodyText}>
+                Possible inputs include bureau information such as CIBIL or Equifax where
+                integrated, internal application data, EMI behaviour, financial and employment data,
+                product details, approved digital indicators, and applicable trade or POS data
+                including BICRI-related use cases.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <AiIntegrationHub
+                leftItems={WORKFLOW_INPUTS}
+                rightItems={WORKFLOW_OUTPUTS}
+                centerTitle="iFLOW AI layer"
+                centerSub="Configured to scope"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          SECTION 5: SYSTEM CONNECTIVITY
+          "Connect Intelligence with Existing Operations"
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <section
+        id="system-connectivity"
+        aria-labelledby="system-connectivity-heading"
+        className={SOLUTION_THEME.layout.sectionTintGradient}
+      >
+        <div className={SOLUTION_THEME.layout.container}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <AiIntegrationHub
+                leftItems={SYSTEM_CONNECTIVITY_INPUTS}
+                rightItems={SYSTEM_CONNECTIVITY_OUTPUTS}
+                centerTitle="iFLOW AI layer"
+                centerSub="Configured to scope"
+              />
+            </div>
+
+            <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
+              <span className={SOLUTION_THEME.typography.eyebrowLight}>
+                SYSTEM CONNECTIVITY
+              </span>
+
+              <h2 id="system-connectivity-heading" className={SOLUTION_THEME.typography.h2Light}>
+                Connect Intelligence with Existing Operations
+              </h2>
+
+              <p className={SOLUTION_THEME.typography.subtitleLight}>
+                Integrations can be configured based on deployment scope.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          SECTION 6: GOVERNANCE & OVERSIGHT
+          "Explainable, Policy-Led Credit Decision Support"
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <section
+        id="governance-oversight"
+        aria-labelledby="governance-oversight-heading"
         className={SOLUTION_THEME.layout.sectionTint}
       >
         <div className={SOLUTION_THEME.layout.container}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <div>
-                <span className={`${SOLUTION_THEME.typography.eyebrowLight} mb-4`}>
-                  CONFIGURABLE ASSESSMENT
-                </span>
-                <h2 id="scorecard-heading" className={`${SOLUTION_THEME.typography.h2Light} mb-4`}>
-                  Translate Credit Parameters Into{" "}
-                  <span className="text-[#9a3f91]">Risk Assessments</span>
-                </h2>
-                <p className={SOLUTION_THEME.typography.bodyText}>
-                  Evaluate relevant financial, banking, business, and credit parameters using
-                  institution-specific scorecards and decision matrices.
-                </p>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div className="lg:col-span-5 space-y-5">
+              <span className={SOLUTION_THEME.typography.eyebrowLight}>
+                <ShieldCheck className="w-3.5 h-3.5 text-[#9a3f91]" />
+                GOVERNANCE &amp; OVERSIGHT
+              </span>
 
-              <div className="space-y-3">
-                {[
-                  "Product-specific scorecards",
-                  "Weightage-based scoring",
-                  "Threshold and nested conditions",
-                  "Derived variables and formulas",
-                  "Configurable risk segmentation",
-                ].map((item) => (
-                  <div key={item} className="flex items-center gap-3 text-sm font-medium text-[#0a1f44]">
-                    <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Check className="w-3 h-3 stroke-[2.8]" />
-                    </div>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
+              <h2 id="governance-oversight-heading" className={SOLUTION_THEME.typography.h2Light}>
+                Explainable, Policy-Led Credit Decision Support
+              </h2>
+
+              <p className={SOLUTION_THEME.typography.bodyText}>
+                Controls should be selected for the institution&apos;s deployment requirements, risk
+                profile, and approval model. No AI layer removes the need for accountable human
+                authority.
+              </p>
             </div>
 
-            <div className="lg:col-span-7">
-              <div className="rounded-3xl bg-white border border-purple-100 shadow-xl shadow-purple-950/10 overflow-hidden">
-                <div className="px-6 py-5 border-b border-purple-100 flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">
-                      MSME GROWTH · ASSESSMENT
-                    </span>
-                    <h3 className="text-lg font-bold text-[#0a1f44]">Risk scorecard</h3>
-                  </div>
-                  <span className="px-3 py-1 rounded-full bg-purple-50 border border-purple-100 text-[10px] font-semibold text-slate-500">
-                    Illustrative
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {GOVERNANCE_CONTROLS.map((control) => (
+                <div
+                  key={control}
+                  className="rounded-2xl border border-purple-100/90 bg-white p-5 flex items-start gap-3 shadow-xs hover:border-purple-300 transition-colors"
+                >
+                  <span className="w-5 h-5 rounded-full bg-purple-100 text-[#623f99] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 stroke-[2.75]" />
+                  </span>
+                  <span className="text-xs sm:text-sm font-semibold text-[#0a1f44] leading-snug">
+                    {control}
                   </span>
                 </div>
-
-                <div className="p-6 sm:p-7 space-y-6">
-                  <div className="flex flex-wrap items-center gap-6">
-                    {/* Circular Ring Progress 72 */}
-                    <div className="relative w-24 h-24 shrink-0">
-                      <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="40"
-                          fill="none"
-                          stroke="#ede9fe"
-                          strokeWidth="10"
-                        />
-                        <circle
-                          cx="50"
-                          cy="50"
-                          r="40"
-                          fill="none"
-                          stroke="#623f99"
-                          strokeWidth="10"
-                          strokeDasharray="251.2"
-                          strokeDashoffset="70.3"
-                          strokeLinecap="round"
-                        />
-                      </svg>
-                      <div className="absolute inset-0 flex flex-col items-center justify-center">
-                        <span className="text-2xl font-extrabold text-[#0a1f44] leading-none">
-                          72
-                        </span>
-                        <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400 mt-1">
-                          OUTPUT
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1.5">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-semibold">
-                        • Manual review
-                      </span>
-                      <h4 className="text-lg font-bold text-[#0a1f44]">Moderate assessment</h4>
-                      <p className="text-xs text-slate-500">
-                        Configured policy conditions require review.
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Table Breakdown */}
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                      <thead>
-                        <tr className="bg-[#faf8fd] border-y border-purple-100 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                          <th className="py-2.5 px-3">Parameter</th>
-                          <th className="py-2.5 px-3">Weight</th>
-                          <th className="py-2.5 px-3 text-right">Evaluation</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-purple-100/70">
-                        {[
-                          { param: "Bureau & history", weight: "25%", res: "Passed", ok: true },
-                          { param: "FOIR / DTI", weight: "20%", res: "Passed", ok: true },
-                          { param: "Banking behaviour", weight: "20%", res: "Review", ok: false },
-                          { param: "Business vintage", weight: "15%", res: "Review", ok: false },
-                          { param: "Income stability", weight: "20%", res: "Passed", ok: true },
-                        ].map((row) => (
-                          <tr key={row.param}>
-                            <td className="py-3 px-3 font-medium text-[#0a1f44]">{row.param}</td>
-                            <td className="py-3 px-3 text-slate-500">{row.weight}</td>
-                            <td className="py-3 px-3 text-right">
-                              <span
-                                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                                  row.ok
-                                    ? "bg-emerald-50 text-emerald-700"
-                                    : "bg-amber-50 text-amber-700"
-                                }`}
-                              >
-                                • {row.res}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 6: EXPLAINABLE DECISIONING (Evaluation Report)
+          SECTION 7: BUSINESS VALUE
+          "Designed to Improve the Work, Not Inflate the Claims"
           ═══════════════════════════════════════════════════════════════════════ */}
       <section
-        id="explainable-decisioning"
-        aria-labelledby="explainable-heading"
+        id="business-value"
+        aria-labelledby="business-value-heading"
         className={SOLUTION_THEME.layout.sectionLight}
       >
         <div className={SOLUTION_THEME.layout.container}>
-          <div className={SOLUTION_THEME.layout.headerWrapper}>
-            <span className={`${SOLUTION_THEME.typography.eyebrowLight} mb-4`}>
-              EXPLAINABLE DECISIONING
+          <div className="max-w-3xl mb-12 space-y-4">
+            <span className={SOLUTION_THEME.typography.eyebrowLight}>
+              BUSINESS VALUE
             </span>
-            <h2 id="explainable-heading" className={SOLUTION_THEME.typography.h2Light}>
-              Understand How Every Evaluated Application{" "}
-              <span className="text-[#9a3f91]">Reached Its Outcome</span>
+            <h2 id="business-value-heading" className={SOLUTION_THEME.typography.h2Light}>
+              Designed to Improve the Work, Not Inflate the Claims
             </h2>
-            <p className={`mt-3 ${SOLUTION_THEME.typography.subtitleLight}`}>
-              Move beyond a final status with visibility into evaluated parameters, calculations,
-              conditions, and reasons.
-            </p>
           </div>
 
-          <div className="rounded-3xl border border-purple-200/80 bg-white shadow-xl shadow-purple-950/10 overflow-hidden">
-            {/* Report Header */}
-            <div className="px-6 sm:px-8 py-4 border-b border-purple-100 bg-[#fcfaff] flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block">
-                  APPLICATION EVALUATION REPORT
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-[#0a1f44]">
-                  BRE-1047 · Business Growth Loan
-                </h3>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold">
-                  • Referred for review
-                </span>
-                <span className="px-3.5 py-1.5 rounded-xl border border-purple-200 bg-white text-xs font-semibold text-[#623f99]">
-                  Export report
-                </span>
-              </div>
-            </div>
-
-            {/* 3 Columns Body */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-purple-100">
-              {/* Application summary */}
-              <div className="lg:col-span-3 p-6 space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Application summary
-                </h4>
-                <div className="divide-y divide-purple-100 text-xs space-y-3">
-                  {[
-                    { k: "Requested amount", v: "₹ 1,500,000*" },
-                    { k: "Product", v: "MSME Growth" },
-                    { k: "Business vintage", v: "2.8 years*" },
-                    { k: "Evaluation ID", v: "EV-9821047" },
-                  ].map((item) => (
-                    <div key={item.k} className="pt-2.5 first:pt-0">
-                      <span className="text-[11px] text-slate-400 block">{item.k}</span>
-                      <span className="text-sm font-bold text-[#0a1f44]">{item.v}</span>
-                    </div>
-                  ))}
-                </div>
-                <span className="text-[10px] text-slate-400 block">* Synthetic data</span>
-              </div>
-
-              {/* Evaluation summary */}
-              <div className="lg:col-span-5 p-6 space-y-5">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Evaluation summary
-                </h4>
-                <div className="grid grid-cols-2 gap-3.5">
-                  <div className="p-4 rounded-2xl border border-purple-100 bg-[#fcfaff]">
-                    <span className="text-[10px] text-slate-400 block mb-1">Score output</span>
-                    <span className="text-2xl font-extrabold text-[#0a1f44]">
-                      72<span className="text-xs font-normal text-slate-400">/100*</span>
-                    </span>
-                  </div>
-                  <div className="p-4 rounded-2xl border border-purple-100 bg-[#fcfaff]">
-                    <span className="text-[10px] text-slate-400 block mb-1">Eligible amount</span>
-                    <span className="text-2xl font-extrabold text-[#0a1f44]">₹ 1.2M*</span>
-                  </div>
-                  <div className="p-4 rounded-2xl border border-purple-100 bg-[#fcfaff]">
-                    <span className="text-[10px] text-slate-400 block mb-1">Rules</span>
-                    <span className="text-2xl font-extrabold text-[#0a1f44]">
-                      8 <span className="text-xs font-normal text-slate-500">passed</span>
-                    </span>
-                  </div>
-                  <div className="p-4 rounded-2xl border border-purple-100 bg-[#fcfaff]">
-                    <span className="text-[10px] text-slate-400 block mb-1">Review items</span>
-                    <span className="text-2xl font-extrabold text-[#0a1f44]">
-                      2 <span className="text-xs font-normal text-slate-500">flagged</span>
-                    </span>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl bg-amber-50/90 border border-amber-200 p-4 flex items-start gap-3">
-                  <ShieldCheck className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                  <div>
-                    <span className="text-xs font-bold text-amber-900 block">
-                      Decision context
-                    </span>
-                    <p className="text-[11px] text-amber-800/90 mt-0.5">
-                      Business vintage and banking indicator require authorised review under the
-                      configured policy.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Rule execution trail */}
-              <div className="lg:col-span-4 p-6 space-y-4">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Rule execution trail
-                </h4>
-                <div className="space-y-3.5 text-xs">
-                  {[
-                    { step: "Data completeness", meta: "Passed • 10:42:20", ok: true },
-                    { step: "Minimum bureau score", meta: "Passed • 10:42:22", ok: true },
-                    { step: "FOIR condition", meta: "Passed • 10:42:24", ok: true },
-                    { step: "Business vintage", meta: "Review • 10:42:29", ok: false },
-                    { step: "Banking risk indicator", meta: "Passed • 10:42:32", ok: true },
-                    { step: "Final outcome", meta: "Referred • 10:42:35", ok: false },
-                  ].map((item) => (
-                    <div key={item.step} className="flex items-start gap-3">
-                      {item.ok ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                      ) : (
-                        <AlertCircle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                      )}
-                      <div>
-                        <span className="font-bold text-[#0a1f44] block">{item.step}</span>
-                        <span className="text-[10px] text-slate-400">{item.meta}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 7: CONNECTED DECISIONING (LOS + iFLOW BRE Core + Outputs)
-          ═══════════════════════════════════════════════════════════════════════ */}
-      <section
-        id="connected-decisioning"
-        aria-labelledby="connected-decisioning-heading"
-        className={SOLUTION_THEME.layout.sectionTint}
-      >
-        <div className={SOLUTION_THEME.layout.container}>
-          <div className={SOLUTION_THEME.layout.headerWrapper}>
-            <span className={`${SOLUTION_THEME.typography.eyebrowLight} mb-4`}>
-              CONNECTED DECISIONING
-            </span>
-            <h2
-              id="connected-decisioning-heading"
-              className={SOLUTION_THEME.typography.h2Light}
-            >
-              Connect Credit Decisioning With{" "}
-              <span className="text-[#9a3f91]">Your Existing Lending Ecosystem</span>
-            </h2>
-            <p className={`mt-3 ${SOLUTION_THEME.typography.subtitleLight}`}>
-              Operate as a decisioning layer integrated with an existing LOS using APIs or configured
-              data integrations.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Input Systems */}
-            <div className="lg:col-span-4 space-y-3">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-2">
-                INPUT SYSTEMS
-              </span>
-              {[
-                "Loan origination system",
-                "Bureau & credit data",
-                "Banking & transactions",
-                "GST & business data",
-                "Income & financial data",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="px-4 py-3.5 rounded-xl bg-white border border-purple-100 flex items-center justify-between text-xs sm:text-sm font-medium text-[#0a1f44] shadow-2xs"
-                >
-                  <span>{item}</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#623f99]" />
-                </div>
-              ))}
-            </div>
-
-            {/* Central Dark Core Card */}
-            <div className="lg:col-span-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-purple-100">
+            {BUSINESS_VALUE_POINTS.map((item) => (
               <div
-                className={`rounded-3xl ${SOLUTION_THEME.colors.surfaceDarkGradient} text-white p-7 sm:p-8 shadow-2xl border border-purple-400/20 space-y-5`}
+                key={item.num}
+                className="py-6 sm:pr-6 border-b border-purple-100 flex items-baseline gap-3"
               >
-                <div className="flex items-center gap-3 pb-4 border-b border-white/15">
-                  <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-fuchsia-300">
-                    <GitFork className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-extrabold text-white">iFLOW BRE</h3>
-                    <span className="text-[10px] uppercase tracking-widest text-purple-200 block">
-                      DECISION CORE
-                    </span>
-                  </div>
-                </div>
-
-                <ul className="space-y-3 text-xs sm:text-sm text-purple-100">
-                  {[
-                    "Data validation",
-                    "Parameter extraction",
-                    "No-code rule evaluation",
-                    "Scorecards & eligibility",
-                    "AI-assisted intelligence",
-                    "Decision routing",
-                  ].map((pt) => (
-                    <li key={pt} className="flex items-center gap-2.5">
-                      <Check className="w-4 h-4 text-fuchsia-300 shrink-0 stroke-[2.5]" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
+                <span className="text-xs font-mono font-bold text-[#623f99] flex-shrink-0">
+                  {item.num}
+                </span>
+                <p className="text-sm sm:text-[15px] font-semibold text-[#0a1f44] leading-snug">
+                  {item.text}
+                </p>
               </div>
-            </div>
-
-            {/* Decision Outputs */}
-            <div className="lg:col-span-4 space-y-3">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-2">
-                DECISION OUTPUTS
-              </span>
-              {[
-                "Approve / reject / refer",
-                "Underwriter review queue",
-                "Approval workflows",
-                "LOS / lending platform",
-                "Decision reports & logs",
-              ].map((item) => (
-                <div
-                  key={item}
-                  className="px-4 py-3.5 rounded-xl bg-white border border-purple-100 flex items-center gap-3 text-xs sm:text-sm font-medium text-[#0a1f44] shadow-2xs"
-                >
-                  <ArrowRight className="w-3.5 h-3.5 text-[#623f99] shrink-0" />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <p className="mt-8 text-center text-[11px] text-slate-400">
-            Illustrative architecture. Data sources, integrations, outputs, and deployment patterns
-            depend on system compatibility and agreed implementation scope.
-          </p>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 8: BUILT FOR LENDING TEAMS (6 Capability Cards Matrix)
-          ═══════════════════════════════════════════════════════════════════════ */}
-      <section
-        id="built-for-lending-teams"
-        aria-labelledby="lending-teams-heading"
-        className={SOLUTION_THEME.layout.sectionLight}
-      >
-        <div className={SOLUTION_THEME.layout.container}>
-          <div className={SOLUTION_THEME.layout.headerWrapper}>
-            <span className={`${SOLUTION_THEME.typography.eyebrowLight} mb-4`}>
-              BUILT FOR LENDING TEAMS
-            </span>
-            <h2 id="lending-teams-heading" className={SOLUTION_THEME.typography.h2Light}>
-              Designed to Improve the{" "}
-              <span className="text-[#9a3f91]">Control and Consistency of Credit Decisioning</span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-purple-100 rounded-3xl overflow-hidden bg-white shadow-sm">
-            {[
-              {
-                num: "01",
-                icon: GitFork,
-                title: "Faster loan approvals",
-                desc: "Automate configured underwriting decisions and reduce avoidable manual steps.",
-              },
-              {
-                num: "02",
-                icon: Layers,
-                title: "Business-led configuration",
-                desc: "Maintain product-specific logic through a structured, no-code interface.",
-              },
-              {
-                num: "03",
-                icon: ShieldCheck,
-                title: "Standardised governance",
-                desc: "Apply consistent rules while preserving controlled review and approval paths.",
-              },
-              {
-                num: "04",
-                icon: BarChart3,
-                title: "Explainable decisioning",
-                desc: "Inspect parameters, rules, scores, eligibility, and decision context.",
-              },
-              {
-                num: "05",
-                icon: Sparkles,
-                title: "AI-assisted analysis",
-                desc: "Complement deterministic rules with contextual summaries where supported.",
-              },
-              {
-                num: "06",
-                icon: FileCode,
-                title: "Integration-ready layer",
-                desc: "Connect with an existing LOS through APIs and configured data integrations.",
-              },
-            ].map((card) => {
-              const Icon = card.icon;
-              return (
-                <div
-                  key={card.num}
-                  className="p-7 sm:p-8 border-b border-r border-purple-100/80 flex flex-col justify-between bg-white"
-                >
-                  <div>
-                    <div className="flex items-start justify-between mb-5">
-                      <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-200/70 flex items-center justify-center text-[#623f99]">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-mono font-bold text-slate-300">{card.num}</span>
-                    </div>
-                    <h3 className={`${SOLUTION_THEME.typography.h3Card} text-lg mb-2`}>
-                      {card.title}
-                    </h3>
-                    <p className={`${SOLUTION_THEME.typography.bodySmall} mb-5`}>{card.desc}</p>
-                  </div>
-                  <Link
-                    href="/book-a-demo"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#623f99] hover:text-[#3B1259] transition-colors"
-                  >
-                    <span>Explore capability</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              );
-            })}
+            ))}
           </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════════════════
-          SECTION 9: ENTERPRISE DEPLOYMENT CTA
+          SECTION 8: ENTERPRISE DEPLOYMENT CTA (Website Standard)
           ═══════════════════════════════════════════════════════════════════════ */}
       <section
         id="contact"
-        aria-labelledby="ai-credit-cta-heading"
+        aria-labelledby="credit-score-cta-heading"
         className={SOLUTION_THEME.layout.sectionDark}
       >
         <div
@@ -880,22 +691,25 @@ export default function AiCreditScoreView() {
             ENTERPRISE DEPLOYMENT
           </span>
 
-          <h2 id="ai-credit-cta-heading" className={SOLUTION_THEME.typography.h2Dark}>
-            Deploy Explainable Credit Decisioning with{" "}
+          <h2 id="credit-score-cta-heading" className={SOLUTION_THEME.typography.h2Dark}>
+            Deploy Policy-Led Intelligence with{" "}
             <span className="bg-gradient-to-r from-purple-200 via-pink-200 to-white bg-clip-text text-transparent">
-              iFLOW AI Credit Score &amp; BRE
+              iFLOW AI Credit Score
             </span>
           </h2>
 
           <p className={SOLUTION_THEME.typography.subtitleDark}>
-            Combine deterministic credit policies with adaptive AI scoring models to automate
-            approvals and scale across MSME and retail portfolios.
+            Unify risk, creditworthiness, alternative indicators, conversion propensity, and loan
+            amount recommendations inside your underwriting and sourcing workflows.
           </p>
 
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <Link href="/book-a-demo" className={SOLUTION_THEME.buttons.primary}>
               <span>Schedule a Platform Demo</span>
               <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link href="/solutions/ai-intelligent-suite" className={SOLUTION_THEME.buttons.darkGhost}>
+              <span>Explore AI Intelligent Suite</span>
             </Link>
           </div>
         </div>

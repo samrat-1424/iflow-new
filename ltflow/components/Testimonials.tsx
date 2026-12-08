@@ -99,9 +99,9 @@ const testimonials: TestimonialData[] = [
   {
     logo: "/hero/marsh.png",
     quote: "“iFLOW's API services helped us streamline our financial processes through secure integrations and automation. The implementation improved operational efficiency and reduced manual intervention significantly.”",
-    name: "Khushal Kadakia",
+    name: "Pramod",
     role: "Financial API Integration",
-    initials: "KK",
+    initials: "PR",
     gradient: "from-purple-500 to-fuchsia-600",
     hoverBg: "linear-gradient(135deg, #002e79 0%, #001233 100%)",
     hoverShadow: "0 20px 40px rgba(0, 46, 121, 0.3)",
@@ -110,9 +110,9 @@ const testimonials: TestimonialData[] = [
   {
     logo: "/hero/saveo.png",
     quote: "“The API-driven architecture provided by iFLOW enabled us to strengthen our healthcare financing ecosystem. Their integration capabilities helped us automate critical financial verification processes.”",
-    name: "Amit Kumar",
+    name: "Abhijit",
     role: "CEO - Healthcare Finance API Services",
-    initials: "AK",
+    initials: "AB",
     gradient: "from-indigo-400 to-fuchsia-600",
     hoverBg: "linear-gradient(135deg, #494494 0%, #201a4b 100%)",
     hoverShadow: "0 20px 40px rgba(73, 68, 148, 0.3)",

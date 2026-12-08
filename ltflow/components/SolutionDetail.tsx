@@ -26,6 +26,7 @@ import ApiSecurityGovernanceSection from "@/components/sections/ApiSecurityGover
 import FieldCommandCentreSection from "@/components/sections/FieldCommandCentreSection";
 import BreDualModesSection from "@/components/sections/BreDualModesSection";
 import BreRuleStudioSection from "@/components/sections/BreRuleStudioSection";
+import BreCapabilitiesSections from "@/components/sections/BreCapabilitiesSections";
 import PlayingCardDeck from "@/components/hero/PlayingCardDeck";
 import ScrollToSectionButton from "@/components/hero/ScrollToSectionButton";
 import React from "react";
@@ -390,16 +391,14 @@ function getSolutionHeroConfig(slug: string, solution: Solution): SolutionHeroCo
     s === "bre" ||
     s === "business-rules-engine"
   ) {
-    const customTitle = solution?.title || "AI Based BRE";
     return {
-      tag: "BUSINESS RULES ENGINE",
-      name: customTitle,
-      titlePrefix: "Intelligent credit decisioning with our",
-      titleGradient: customTitle,
-      titleSuffix: "",
+      tag: "AI-POWERED CREDIT DECISIONING",
+      name: "AI-Based Business Rule Engine",
+      titlePrefix: "",
+      titleGradient: "AI-Based Business Rule Engine",
+      titleSuffix: "for Intelligent Credit Decisioning",
       description:
-        solution?.meta_description ||
-        "Execute dynamic credit policies, complex scorecards, and multi-bureau decisioning in milliseconds with iflow's AI-powered Business Rules Engine.",
+        "Configure credit policies, automate underwriting workflows, calculate loan eligibility, and evaluate applications using a flexible rule engine designed for banks and NBFCs.",
       stats: [
         { value: "< 200ms", label: "EXECUTION LATENCY" },
         { value: "100%", label: "NO-CODE POLICY EDITING" },
@@ -655,15 +654,11 @@ export default function SolutionDetail({ solution }: { solution: Solution | null
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500 font-medium pt-2 border-t border-slate-100">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                  <span>RBI Directions 2025 Ready</span>
+                  <span>RBI Directions 2026 Ready</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Zap className="w-4 h-4 text-[#623f99] flex-shrink-0" />
                   <span>4–8 Weeks Deployment</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#623f99] flex-shrink-0" />
-                  <span>ISO 27001 & SOC-2</span>
                 </div>
               </div>
             </div>
@@ -801,6 +796,7 @@ export default function SolutionDetail({ solution }: { solution: Solution | null
               <div id="rule-configuration-studio" className="section">
                 <BreRuleStudioSection />
               </div>
+              <BreCapabilitiesSections />
             </>
           )}
 

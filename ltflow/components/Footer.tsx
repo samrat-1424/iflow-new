@@ -50,7 +50,7 @@ export default function Footer() {
 
             <div className="mt-5 space-y-3 text-sm text-white/85">
               <p className="font-semibold text-white">
-                IFLOW FINANCIAL TECHNOLOGIES PRIVATE LIMITED
+                iFLOW FINANCIAL TECHNOLOGIES PRIVATE LIMITED
               </p>
               <a
                 href="tel:+918793001310"
@@ -189,7 +189,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/solutions/bicri" className="hover:text-white">
-                  BiCri (Business Indicator for Credit Rating)
+                  BICRI
                 </Link>
               </li>
             </ul>

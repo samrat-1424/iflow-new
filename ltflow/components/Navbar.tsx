@@ -274,6 +274,7 @@ const TopBar = ({
   const [isResourcesHovered, setIsResourcesHovered] = useState(false);
   const solutionsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const resourcesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const navigatingMenuRef = useRef<"solutions" | "resources" | null>(null);
 
   const handleSolutionsMouseEnter = () => {
     if (solutionsTimeoutRef.current) {
@@ -284,12 +285,24 @@ const TopBar = ({
   };
 
   const handleSolutionsMouseLeave = () => {
+    if (navigatingMenuRef.current === "solutions") return;
     if (solutionsTimeoutRef.current) {
       clearTimeout(solutionsTimeoutRef.current);
     }
     solutionsTimeoutRef.current = setTimeout(() => {
       setIsSolutionsHovered(false);
     }, 180);
+  };
+
+  const closeSolutionsMenu = () => {
+    if (navigatingMenuRef.current === "solutions") {
+      navigatingMenuRef.current = null;
+    }
+    if (solutionsTimeoutRef.current) {
+      clearTimeout(solutionsTimeoutRef.current);
+      solutionsTimeoutRef.current = null;
+    }
+    setIsSolutionsHovered(false);
   };
 
   const handleResourcesMouseEnter = () => {
@@ -301,6 +314,7 @@ const TopBar = ({
   };
 
   const handleResourcesMouseLeave = () => {
+    if (navigatingMenuRef.current === "resources") return;
     if (resourcesTimeoutRef.current) {
       clearTimeout(resourcesTimeoutRef.current);
     }
@@ -308,6 +322,44 @@ const TopBar = ({
       setIsResourcesHovered(false);
     }, 180);
   };
+
+  const closeResourcesMenu = () => {
+    if (navigatingMenuRef.current === "resources") {
+      navigatingMenuRef.current = null;
+    }
+    if (resourcesTimeoutRef.current) {
+      clearTimeout(resourcesTimeoutRef.current);
+      resourcesTimeoutRef.current = null;
+    }
+    setIsResourcesHovered(false);
+  };
+
+  const handleDropdownLinkClick = (menu: "solutions" | "resources", targetPath: string) => {
+    if (pathname === targetPath) {
+      if (menu === "solutions") closeSolutionsMenu();
+      else closeResourcesMenu();
+      return;
+    }
+    navigatingMenuRef.current = menu;
+  };
+
+  useEffect(() => {
+    navigatingMenuRef.current = null;
+    closeSolutionsMenu();
+    closeResourcesMenu();
+  }, [pathname]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        navigatingMenuRef.current = null;
+        closeSolutionsMenu();
+        closeResourcesMenu();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
     <header className="max-w-7xl mx-auto px-6 md:px-10 lg:px-14 h-16 md:h-20 bg-transparent flex items-center justify-between relative overflow-visible">
@@ -345,14 +397,17 @@ const TopBar = ({
               >
                 <button
                   type="button"
-                  onClick={() => handleNavClick(nav)}
+                  onClick={() => {
+                    handleDropdownLinkClick("solutions", nav.action);
+                    handleNavClick(nav);
+                  }}
                   className={`cursor-pointer text-sm font-semibold flex items-center gap-1.5 transition-colors ${isTransparent
                     ? isSolutionsHovered || isActive
                       ? "text-white font-bold"
-                      : "text-white/90 hover:text-white group-hover:text-white"
+                      : "text-white/90 hover:text-white"
                     : isSolutionsHovered || isActive
                       ? "text-[#623f99]"
-                      : "text-slate-800 hover:text-[#623f99] group-hover:text-[#623f99]"
+                      : "text-slate-800 hover:text-[#623f99]"
                     }`}
                 >
                   <span>{nav.label}</span>
@@ -360,8 +415,8 @@ const TopBar = ({
                     className={`w-4 h-4 transition-transform duration-200 ${isSolutionsHovered
                       ? `rotate-180 ${isTransparent ? "text-white" : "text-[#623f99]"}`
                       : isTransparent
-                        ? "text-white/75 group-hover:rotate-180 group-hover:text-white"
-                        : "text-slate-400 group-hover:rotate-180 group-hover:text-[#623f99]"
+                        ? "text-white/75"
+                        : "text-slate-400"
                       }`}
                   />
                 </button>
@@ -370,7 +425,7 @@ const TopBar = ({
                 <div
                   className={`absolute top-full left-[-20px] sm:left-[-60px] md:left-[-120px] lg:left-[-180px] xl:left-[-220px] pt-2 z-50 transition-all duration-200 ${isSolutionsHovered
                     ? "opacity-100 visible pointer-events-auto"
-                    : "opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto"
+                    : "opacity-0 invisible pointer-events-none"
                     }`}
                   onMouseEnter={handleSolutionsMouseEnter}
                   onMouseLeave={handleSolutionsMouseLeave}
@@ -389,7 +444,7 @@ const TopBar = ({
                                 <Link
                                   key={item.slug}
                                   href={`/solutions/${item.slug}`}
-                                  onClick={() => setIsSolutionsHovered(false)}
+                                  onClick={() => handleDropdownLinkClick("solutions", `/solutions/${item.slug}`)}
                                   className="group/item flex items-start gap-3 p-2 rounded-xl hover:bg-purple-50/70 transition-all text-left"
                                 >
                                   <div className="w-8 h-8 rounded-lg bg-purple-50 text-[#623f99] group-hover/item:bg-gradient-to-r group-hover/item:from-[#623f99] group-hover/item:to-[#9a3f91] group-hover/item:text-white flex items-center justify-center shrink-0 transition-all mt-0.5 shadow-2xs">
@@ -414,7 +469,7 @@ const TopBar = ({
                     {/* Bottom CTA Banner */}
                     <Link
                       href="/solutions"
-                      onClick={() => setIsSolutionsHovered(false)}
+                      onClick={() => handleDropdownLinkClick("solutions", "/solutions")}
                       className="mt-5 flex items-center justify-between rounded-xl bg-gradient-to-r from-[#623f99] to-[#9a3f91] px-6 py-3.5 text-white transition-all hover:opacity-95 shadow-md group/bar"
                     >
                       <span className="font-bold text-sm sm:text-[15px] text-white">
@@ -440,14 +495,17 @@ const TopBar = ({
               >
                 <button
                   type="button"
-                  onClick={() => handleNavClick(nav)}
+                  onClick={() => {
+                    handleDropdownLinkClick("resources", nav.action);
+                    handleNavClick(nav);
+                  }}
                   className={`cursor-pointer text-sm font-semibold flex items-center gap-1.5 transition-colors ${isTransparent
                     ? isResourcesHovered || isActive
                       ? "text-white font-bold"
-                      : "text-white/90 hover:text-white group-hover:text-white"
+                      : "text-white/90 hover:text-white"
                     : isResourcesHovered || isActive
                       ? "text-[#623f99]"
-                      : "text-slate-800 hover:text-[#623f99] group-hover:text-[#623f99]"
+                      : "text-slate-800 hover:text-[#623f99]"
                     }`}
                 >
                   <span>{nav.label}</span>
@@ -455,8 +513,8 @@ const TopBar = ({
                     className={`w-4 h-4 transition-transform duration-200 ${isResourcesHovered
                       ? `rotate-180 ${isTransparent ? "text-white" : "text-[#623f99]"}`
                       : isTransparent
-                        ? "text-white/75 group-hover:rotate-180 group-hover:text-white"
-                        : "text-slate-400 group-hover:rotate-180 group-hover:text-[#623f99]"
+                        ? "text-white/75"
+                        : "text-slate-400"
                       }`}
                   />
                 </button>
@@ -465,7 +523,7 @@ const TopBar = ({
                 <div
                   className={`absolute top-full left-0 pt-2 z-50 transition-all duration-200 ${isResourcesHovered
                     ? "opacity-100 visible pointer-events-auto"
-                    : "opacity-0 invisible pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto"
+                    : "opacity-0 invisible pointer-events-none"
                     }`}
                   onMouseEnter={handleResourcesMouseEnter}
                   onMouseLeave={handleResourcesMouseLeave}
@@ -476,7 +534,7 @@ const TopBar = ({
                         <Link
                           key={item.slug}
                           href={item.href}
-                          onClick={() => setIsResourcesHovered(false)}
+                          onClick={() => handleDropdownLinkClick("resources", item.href)}
                           className="group/res block p-3 rounded-xl hover:bg-purple-50/70 transition-all text-left"
                         >
                           <div className="font-semibold text-[14px] text-slate-800 group-hover/res:text-[#623f99] transition-colors leading-snug">

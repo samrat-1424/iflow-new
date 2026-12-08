@@ -22,6 +22,10 @@ import {
   Wallet,
   Users,
   Navigation,
+  MessageSquare,
+  PhoneCall,
+  Landmark,
+  BarChart3,
 } from "lucide-react";
 
 interface CollectionViewProps {
@@ -29,6 +33,7 @@ interface CollectionViewProps {
 }
 
 type LegalTabKey = "register" | "notices" | "proceedings";
+type ChannelTabKey = "digital" | "calling" | "field" | "legal";
 
 const BASE_IMG_URL = process.env.NEXT_PUBLIC_STRAPI_IMG_URL || "https://cms.ltflow.com";
 
@@ -147,8 +152,155 @@ const LEGAL_TABS: Record<
   },
 };
 
+const CHANNEL_TABS: {
+  key: ChannelTabKey;
+  label: string;
+  index: string;
+  title: string;
+  desc: string;
+  bullets: string[];
+  metricValue: string;
+  metricLabel: string;
+  icon: typeof MapPin;
+}[] = [
+  {
+    key: "digital",
+    label: "Digital",
+    index: "01 / 04",
+    title: "Engage borrowers across automated digital touchpoints",
+    desc: "Trigger policy-driven WhatsApp, SMS, email and self-serve repayment links matched to DPD bucket and language preference.",
+    bullets: [
+      "Connected account context",
+      "Real-time operational monitoring",
+      "Configurable team workflows",
+    ],
+    metricValue: "4+",
+    metricLabel: "integrated digital channels",
+    icon: MessageSquare,
+  },
+  {
+    key: "calling",
+    label: "Calling",
+    index: "02 / 04",
+    title: "Improve calling productivity with connected workflows",
+    desc: "Give agents borrower context, calling history, follow-ups, PTP actions and configured dialler tools.",
+    bullets: [
+      "Connected account context",
+      "Real-time operational monitoring",
+      "Configurable team workflows",
+    ],
+    metricValue: "Live",
+    metricLabel: "performance visibility",
+    icon: PhoneCall,
+  },
+  {
+    key: "field",
+    label: "Field",
+    index: "03 / 04",
+    title: "Run field operations with real-time visibility",
+    desc: "Allocate location-aware visits and monitor agent location, activity, outcomes and pending amounts.",
+    bullets: [
+      "Connected account context",
+      "Real-time operational monitoring",
+      "Configurable team workflows",
+    ],
+    metricValue: "22+",
+    metricLabel: "supported languages",
+    icon: MapPin,
+  },
+  {
+    key: "legal",
+    label: "Legal",
+    index: "04 / 04",
+    title: "Manage legal recovery from one workspace",
+    desc: "Coordinate notices, approvals, Proof of Dispatch, documents and case progression centrally.",
+    bullets: [
+      "Connected account context",
+      "Real-time operational monitoring",
+      "Configurable team workflows",
+    ],
+    metricValue: "360°",
+    metricLabel: "case visibility",
+    icon: Landmark,
+  },
+];
+
+const BORROWER_INTERACTION_TIMELINE = [
+  {
+    title: "SMS reminder delivered",
+    sub: "Borrower interaction recorded",
+    time: "09:30",
+    type: "message" as const,
+  },
+  {
+    title: "WhatsApp payment link opened",
+    sub: "Borrower interaction recorded",
+    time: "10:12",
+    type: "message" as const,
+  },
+  {
+    title: "Email notification delivered",
+    sub: "Borrower interaction recorded",
+    time: "11:05",
+    type: "message" as const,
+  },
+  {
+    title: "IVR call completed · 1m 24s",
+    sub: "Borrower interaction recorded",
+    time: "12:40",
+    type: "call" as const,
+  },
+];
+
+const ACTIVE_FIELD_TEAM = [
+  { initials: "AK", name: "Arjun K.", amount: "₹1.84L" },
+  { initials: "NS", name: "Neha S.", amount: "₹1.28L" },
+  { initials: "RP", name: "Ravi P.", amount: "₹96K" },
+];
+
+const REPORTING_MIS_CARDS = [
+  {
+    label: "DAILY COLLECTION",
+    value: "₹1.84 Cr",
+    sub: "Today",
+    icon: BarChart3,
+  },
+  {
+    label: "MONTHLY COLLECTION",
+    value: "₹32.8 Cr",
+    sub: "Jun 2025",
+    icon: BarChart3,
+  },
+  {
+    label: "PENDING COLLECTION",
+    value: "₹15.4 Cr",
+    sub: "8,344 accounts",
+    icon: Clock,
+  },
+  {
+    label: "COLLECTION EFFICIENCY",
+    value: "82.4%",
+    sub: "+4.2% MoM",
+    icon: Clock,
+  },
+  {
+    label: "FORECLOSURE",
+    value: "₹2.18 Cr",
+    sub: "124 accounts",
+    icon: Wallet,
+  },
+  {
+    label: "PENALTY COLLECTION",
+    value: "₹48.2 L",
+    sub: "782 records",
+    icon: Wallet,
+  },
+];
+
 export default function CollectionView({ solution }: CollectionViewProps) {
   const [activeLegalTab, setActiveLegalTab] = useState<LegalTabKey>("register");
+  const [activeChannelTab, setActiveChannelTab] = useState<ChannelTabKey>("field");
+  const [channelLegalTab, setChannelLegalTab] = useState<LegalTabKey>("register");
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [faqSearch, setFaqSearch] = useState<string>("");
 
@@ -223,6 +375,9 @@ export default function CollectionView({ solution }: CollectionViewProps) {
   });
 
   const activeLegalRows = LEGAL_TABS[activeLegalTab].rows;
+  const activeChannel =
+    CHANNEL_TABS.find((tab) => tab.key === activeChannelTab) || CHANNEL_TABS[2];
+  const ActiveChannelIcon = activeChannel.icon;
 
   return (
     <div
@@ -604,6 +759,320 @@ export default function CollectionView({ solution }: CollectionViewProps) {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          SECTION 1B: CONNECTED CAPABILITIES (Digital, Calling, Field, Legal Tabs)
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <section
+        id="connected-capabilities"
+        aria-labelledby="connected-capabilities-heading"
+        className={SOLUTION_THEME.layout.sectionLight}
+      >
+        <div className={SOLUTION_THEME.layout.container}>
+          <div className="max-w-3xl mb-10 sm:mb-12 space-y-4">
+            <span className={SOLUTION_THEME.typography.eyebrowLight}>
+              CONNECTED CAPABILITIES
+            </span>
+            <h2 id="connected-capabilities-heading" className={SOLUTION_THEME.typography.h2Light}>
+              One integrated platform across every collection channel
+            </h2>
+            <p className={SOLUTION_THEME.typography.subtitleLight}>
+              Move from fragmented tools to coordinated borrower engagement, field execution and
+              legal workflows.
+            </p>
+          </div>
+
+          <div className="rounded-3xl border border-purple-100/90 bg-white shadow-[0_18px_50px_rgba(98,63,153,0.08)] overflow-hidden">
+            {/* 4-Channel Tabs Bar */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-purple-100/90 bg-white">
+              {CHANNEL_TABS.map((tab) => {
+                const TabIcon = tab.icon;
+                const isSelected = tab.key === activeChannelTab;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setActiveChannelTab(tab.key)}
+                    className={`cursor-pointer py-4 px-5 flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold border-b-2 transition-all ${
+                      isSelected
+                        ? "border-[#623f99] text-[#623f99] bg-purple-50/40"
+                        : "border-transparent text-slate-500 hover:text-[#0a1f44] hover:bg-slate-50/70"
+                    }`}
+                  >
+                    <TabIcon className="w-4 h-4" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Channel Detail Panel */}
+            <div className="grid grid-cols-1 lg:grid-cols-12">
+              {/* Left Copy Column */}
+              <div className="lg:col-span-5 p-7 sm:p-9 lg:p-10 flex flex-col justify-between bg-white border-b lg:border-b-0 lg:border-r border-purple-100/80">
+                <div className="space-y-5">
+                  <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-100 text-[#623f99] flex items-center justify-center">
+                    <ActiveChannelIcon className="w-5 h-5" />
+                  </div>
+
+                  <div>
+                    <span className="text-[11px] font-mono font-bold text-[#9a3f91] tracking-wider block mb-2">
+                      {activeChannel.index}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[#0a1f44] leading-[1.3] mb-3">
+                      {activeChannel.title}
+                    </h3>
+                    <p className={SOLUTION_THEME.typography.bodySmall}>{activeChannel.desc}</p>
+                  </div>
+
+                  <div className="space-y-2.5 pt-1">
+                    {activeChannel.bullets.map((bullet) => (
+                      <div key={bullet} className="flex items-center gap-2.5">
+                        <span className="w-4 h-4 rounded-full bg-purple-100 text-[#623f99] flex items-center justify-center flex-shrink-0">
+                          <Check className="w-2.5 h-2.5 stroke-[2.75]" />
+                        </span>
+                        <span className="text-xs sm:text-[13px] text-slate-700 font-medium">
+                          {bullet}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-5 border-t border-purple-100/80 flex items-center gap-3">
+                  <span className="text-2xl sm:text-3xl font-extrabold text-[#623f99] tracking-tight">
+                    {activeChannel.metricValue}
+                  </span>
+                  <span className="text-xs text-slate-500 leading-tight max-w-[120px]">
+                    {activeChannel.metricLabel}
+                  </span>
+                </div>
+              </div>
+
+              {/* Right Channel Visual Preview */}
+              <div className="lg:col-span-7 bg-[#faf8fd] p-6 sm:p-8 lg:p-10 flex items-center justify-center">
+                {activeChannelTab === "field" ? (
+                  <div className="w-full max-w-2xl rounded-2xl border border-purple-100 bg-white shadow-lg shadow-purple-950/5 overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+                    {/* Territory Map Grid */}
+                    <div className="sm:col-span-7 relative min-h-[240px] bg-[#f4effa] overflow-hidden">
+                      <svg
+                        className="absolute inset-0 w-full h-full opacity-70"
+                        viewBox="0 0 360 260"
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
+                      >
+                        <defs>
+                          <pattern
+                            id="col-grid-diag"
+                            width="48"
+                            height="48"
+                            patternUnits="userSpaceOnUse"
+                          >
+                            <path
+                              d="M 0 24 L 24 0 L 48 24 L 24 48 Z"
+                              fill="none"
+                              stroke="#ddd3ee"
+                              strokeWidth="1"
+                            />
+                          </pattern>
+                        </defs>
+                        <rect width="360" height="260" fill="url(#col-grid-diag)" />
+                      </svg>
+                      <span className="absolute top-[22%] left-[22%] w-7 h-7 rounded-full bg-[#623f99] text-white flex items-center justify-center shadow-md ring-4 ring-purple-200/70">
+                        <MapPin className="w-3.5 h-3.5" />
+                      </span>
+                      <span className="absolute top-[36%] left-[72%] w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-md ring-4 ring-emerald-100">
+                        <MapPin className="w-3.5 h-3.5" />
+                      </span>
+                      <span className="absolute top-[60%] left-[48%] w-7 h-7 rounded-full bg-[#9a3f91] text-white flex items-center justify-center shadow-md ring-4 ring-purple-200/70">
+                        <MapPin className="w-3.5 h-3.5" />
+                      </span>
+                      <span className="absolute top-[74%] left-[18%] w-7 h-7 rounded-full bg-[#623f99] text-white flex items-center justify-center shadow-md ring-4 ring-purple-200/70">
+                        <MapPin className="w-3.5 h-3.5" />
+                      </span>
+                      <span className="absolute top-[76%] left-[80%] w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center shadow-md ring-4 ring-amber-100">
+                        <MapPin className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+
+                    {/* Active Field Team Card */}
+                    <div className="sm:col-span-5 p-5 bg-white flex flex-col justify-between space-y-4">
+                      <div>
+                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                          ACTIVE FIELD TEAM
+                        </span>
+                        <div className="text-2xl font-extrabold text-[#0a1f44] leading-none">
+                          42 / 58
+                        </div>
+                        <span className="text-[11px] font-semibold text-emerald-600 block mt-1.5">
+                          68% visits completed
+                        </span>
+                      </div>
+
+                      <div className="divide-y divide-slate-100">
+                        {ACTIVE_FIELD_TEAM.map((member) => (
+                          <div
+                            key={member.name}
+                            className="py-2.5 flex items-center justify-between gap-2 text-xs"
+                          >
+                            <div className="flex items-center gap-2.5">
+                              <span className="w-6 h-6 rounded-full bg-purple-50 text-[#623f99] font-bold text-[10px] flex items-center justify-center border border-purple-100">
+                                {member.initials}
+                              </span>
+                              <span className="font-semibold text-[#0a1f44]">{member.name}</span>
+                            </div>
+                            <span className="font-bold text-[#0a1f44]">{member.amount}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : activeChannelTab === "legal" ? (
+                  <div className="w-full max-w-2xl rounded-2xl border border-purple-100 bg-white shadow-lg shadow-purple-950/5 overflow-hidden">
+                    <div className="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-2 text-xs font-bold text-[#0a1f44]">
+                        <Landmark className="w-4 h-4 text-[#623f99]" />
+                        <span>Legal Operations</span>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[10px] font-semibold text-amber-700">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+                        7 actions due
+                      </span>
+                    </div>
+
+                    <div className="p-5 space-y-4">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {[
+                          { label: "Pre-litigation", value: "184" },
+                          { label: "Notices sent", value: "96" },
+                          { label: "Pending approval", value: "21" },
+                          { label: "Active cases", value: "72" },
+                        ].map((k) => (
+                          <div
+                            key={k.label}
+                            className="rounded-xl border border-slate-200/80 bg-[#faf8fd]/50 p-3"
+                          >
+                            <span className="text-[10px] text-slate-400 block mb-1">
+                              {k.label}
+                            </span>
+                            <span className="text-lg font-extrabold text-[#0a1f44] leading-none">
+                              {k.value}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-5 border-b border-slate-100 text-xs font-semibold">
+                        {(["register", "notices", "proceedings"] as LegalTabKey[]).map((key) => {
+                          const active = channelLegalTab === key;
+                          return (
+                            <button
+                              key={key}
+                              type="button"
+                              onClick={() => setChannelLegalTab(key)}
+                              className={`cursor-pointer pb-2.5 border-b-2 transition-colors ${
+                                active
+                                  ? "border-[#623f99] text-[#0a1f44]"
+                                  : "border-transparent text-slate-400 hover:text-[#623f99]"
+                              }`}
+                            >
+                              {LEGAL_TABS[key].label}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="divide-y divide-slate-100 text-xs">
+                        <div className="grid grid-cols-12 pb-2 text-[9px] font-mono font-bold uppercase tracking-wider text-slate-400">
+                          <span className="col-span-4">CASE ID / BORROWER</span>
+                          <span className="col-span-3">LEGAL STAGE</span>
+                          <span className="col-span-3">NOTICE</span>
+                          <span className="col-span-2 text-right">NEXT ACTION</span>
+                        </div>
+                        {LEGAL_TABS[channelLegalTab].rows.map((row) => (
+                          <div
+                            key={row.id}
+                            className="grid grid-cols-12 items-center py-2.5 gap-2"
+                          >
+                            <div className="col-span-4">
+                              <span className="font-bold text-[#0a1f44] block">{row.id}</span>
+                              <span className="text-[10px] text-slate-400 block">{row.party}</span>
+                            </div>
+                            <span className="col-span-3 text-[11px] text-slate-600">
+                              {row.stage}
+                            </span>
+                            <div className="col-span-3">
+                              <span
+                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border ${row.statusTone}`}
+                              >
+                                <span className="w-1.5 h-1.5 rounded-full bg-current" />
+                                {row.status}
+                              </span>
+                            </div>
+                            <span className="col-span-2 text-right text-[11px] font-semibold text-[#623f99]">
+                              {row.action}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="w-full max-w-xl rounded-2xl border border-purple-100 bg-white p-6 shadow-lg shadow-purple-950/5">
+                    <div className="flex items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                      <div className="flex items-center gap-3">
+                        <span className="w-9 h-9 rounded-full bg-purple-50 text-[#623f99] font-bold text-xs flex items-center justify-center border border-purple-100">
+                          RM
+                        </span>
+                        <div>
+                          <span className="text-sm font-bold text-[#0a1f44] block leading-tight">
+                            Rohan Mehta
+                          </span>
+                          <span className="text-[11px] text-slate-400 block">
+                            LN •••• 4821 · 62 DPD
+                          </span>
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-[10px] font-semibold text-rose-700">
+                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
+                        High priority
+                      </span>
+                    </div>
+
+                    <div className="divide-y divide-slate-100">
+                      {BORROWER_INTERACTION_TIMELINE.map((item) => (
+                        <div
+                          key={item.title}
+                          className="py-3.5 flex items-center justify-between gap-3"
+                        >
+                          <div className="flex items-center gap-3">
+                            <span className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0">
+                              {item.type === "call" ? (
+                                <PhoneCall className="w-3.5 h-3.5" />
+                              ) : (
+                                <MessageSquare className="w-3.5 h-3.5" />
+                              )}
+                            </span>
+                            <div>
+                              <span className="text-xs sm:text-[13px] font-bold text-[#0a1f44] block leading-snug">
+                                {item.title}
+                              </span>
+                              <span className="text-[11px] text-slate-400 block">{item.sub}</span>
+                            </div>
+                          </div>
+                          <span className="text-[11px] font-mono text-slate-400 flex-shrink-0">
+                            {item.time}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1215,6 +1684,66 @@ export default function CollectionView({ solution }: CollectionViewProps) {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════════════════
+          SECTION 5B: REPORTING & MIS (Daily Activity to Portfolio MIS KPIs)
+          ═══════════════════════════════════════════════════════════════════════ */}
+      <section
+        id="reporting-mis"
+        aria-labelledby="reporting-mis-heading"
+        className={SOLUTION_THEME.layout.sectionTint}
+      >
+        <div className={SOLUTION_THEME.layout.container}>
+          <div className="max-w-3xl mb-10 sm:mb-12 space-y-4">
+            <span className={SOLUTION_THEME.typography.eyebrowLight}>
+              REPORTING &amp; MIS
+            </span>
+            <h2 id="reporting-mis-heading" className={SOLUTION_THEME.typography.h2Light}>
+              Complete collection visibility, from daily activity to portfolio MIS
+            </h2>
+            <p className={SOLUTION_THEME.typography.subtitleLight}>
+              Filter by institution, product, period, DPD bucket, branch or region—and move from
+              summary to account detail.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {REPORTING_MIS_CARDS.map((card) => {
+              const CardIcon = card.icon;
+              return (
+                <div
+                  key={card.label}
+                  className="rounded-2xl border border-purple-100/90 bg-white p-6 sm:p-7 shadow-xs hover:shadow-xl hover:shadow-purple-950/5 hover:border-purple-300 transition-all duration-300 flex flex-col justify-between space-y-6"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-purple-50 border border-purple-100 text-[#623f99] flex items-center justify-center">
+                    <CardIcon className="w-4 h-4" />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 block">
+                      {card.label}
+                    </span>
+                    <div className="text-2xl sm:text-3xl font-extrabold text-[#0a1f44] tracking-tight">
+                      {card.value}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 text-xs">
+                    <span className="text-slate-500 font-medium">{card.sub}</span>
+                    <a
+                      href="#collection-intelligence"
+                      className="inline-flex items-center gap-1 font-semibold text-[#623f99] hover:text-[#9a3f91] transition-colors"
+                    >
+                      <span>View report</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
