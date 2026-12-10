@@ -98,6 +98,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <meta name="explee-site-verification" content="c53b6d2b54b586bafd3256c4dadc6f9d" />
         {/* Schema Markup */}
         <script
           type="application/ld+json"
