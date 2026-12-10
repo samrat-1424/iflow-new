@@ -443,7 +443,7 @@ export default function BookADemoForm() {
               </label>
               <textarea
                 name="message"
-                placeholder="Describe your project"
+              placeholder="Describe your Project here"
                 value={form.message}
                 onChange={handleChange}
                 className="w-full rounded-lg p-2.5 text-xs bg-[#FAF8FF] border border-purple-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#9a3f91]/25 focus:border-[#623f99] transition-all"
