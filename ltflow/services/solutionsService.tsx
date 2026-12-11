@@ -296,6 +296,9 @@ export const fetchSolution = async (slug: string): Promise<Solution | null> => {
 
   const isDev = process.env.NODE_ENV !== "production";
   const draftParam = token ? "&status=draft" : (isDev ? "&status=draft" : "");
+  const cacheOptions: RequestInit = isDev
+    ? { cache: "no-store" }
+    : { next: { revalidate: 60 } };
   const authHeaders: Record<string, string> = token
     ? { Authorization: `Bearer ${token}` }
     : {};
@@ -344,7 +347,7 @@ export const fetchSolution = async (slug: string): Promise<Solution | null> => {
     const remoteUrl = `${remoteBase}/solutions?${queryPart}&${populateParams}&status=draft`;
     const prodResponse = await fetch(remoteUrl, {
       headers: authHeaders,
-      cache: "no-store",
+      ...cacheOptions,
       signal: AbortSignal.timeout(10000),
     });
     if (prodResponse.ok) {
@@ -365,7 +368,7 @@ export const fetchSolution = async (slug: string): Promise<Solution | null> => {
       const prodPubUrl = `${remoteBase}/solutions?${queryPart}&${populateParams}`;
       const prodResponse = await fetch(prodPubUrl, {
         headers: authHeaders,
-        cache: "no-store",
+        ...cacheOptions,
         signal: AbortSignal.timeout(10000),
       });
       if (prodResponse.ok) {
@@ -384,7 +387,7 @@ export const fetchSolution = async (slug: string): Promise<Solution | null> => {
     const localDraftUrl = `http://localhost:1337/api/solutions?${queryPart}&${populateParams}&status=draft`;
     const localRes = await fetch(localDraftUrl, {
       headers: authHeaders,
-      cache: "no-store",
+      ...cacheOptions,
       signal: AbortSignal.timeout(2000),
     });
     if (localRes.ok) {
