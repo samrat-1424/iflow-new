@@ -70,7 +70,7 @@ export default function Footer() {
 
             <div className="mt-6 flex items-center gap-3">
               <a
-                href="https://www.linkedin.com/company/iflow/"
+                href="https://www.linkedin.com/company/lflow/"
                 aria-label="LinkedIn"
                 target="_blank"
                 rel="noopener noreferrer"

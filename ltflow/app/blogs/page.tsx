@@ -1,7 +1,10 @@
 import BlogCard from "@/components/BlogCard";
 import FeaturedBlogCard from "@/components/FeaturedBlogCard";
+import SocialUpdatesSection from "@/components/SocialUpdatesSection";
 import { fetchBlogPosts } from "@/services/blogService";
+import { getLinkedInPosts } from "@/services/linkedinService";
 import { Blog } from "@/utils/Blog";
+import { SocialFeedResult } from "@/utils/SocialPost";
 import Link from "next/link";
 import { Metadata } from "next";
 
@@ -39,6 +42,7 @@ export const metadata: Metadata = {
 };
 
 const blogsPerPage = 12;
+const SHOW_LINKEDIN_UPDATES = false;
 
 export const revalidate = 600;
 
@@ -70,17 +74,33 @@ export default async function BlogsPage({
 
   let blogs: Blog[] = [];
   let totalPages = 1;
+  let linkedInResult: SocialFeedResult = {
+    posts: [],
+    source: "unconfigured",
+  };
 
-  try {
-    const { blogs: fetchedBlogs, pagination } = await fetchBlogPosts({
+  const [blogsOutcome, linkedInOutcome] = await Promise.allSettled([
+    fetchBlogPosts({
       page: currentPage,
       pageSize: blogsPerPage,
-    });
+    }),
+    SHOW_LINKEDIN_UPDATES
+      ? getLinkedInPosts()
+      : Promise.resolve(linkedInResult),
+  ]);
 
-    blogs = fetchedBlogs || [];
-    totalPages = pagination.pageCount || 1;
-  } catch (error) {
-    console.error("Error fetching blogs:", error);
+  if (blogsOutcome.status === "fulfilled") {
+    blogs = blogsOutcome.value.blogs || [];
+    totalPages = blogsOutcome.value.pagination.pageCount || 1;
+  } else {
+    console.error("Error fetching blogs:", blogsOutcome.reason);
+  }
+
+  if (linkedInOutcome.status === "fulfilled") {
+    linkedInResult = linkedInOutcome.value;
+  } else {
+    console.error("Error fetching LinkedIn posts:", linkedInOutcome.reason);
+    linkedInResult = { posts: [], source: "error", errorCode: "api_error" };
   }
 
   // Ensure latest blog is strictly first by published_on descending
@@ -245,6 +265,10 @@ export default async function BlogsPage({
           )}
         </div>
       </section>
+
+      {SHOW_LINKEDIN_UPDATES && (
+        <SocialUpdatesSection linkedInResult={linkedInResult} />
+      )}
     </>
   );
 }

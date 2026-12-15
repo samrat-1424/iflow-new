@@ -113,7 +113,7 @@ export default function RootLayout({
                   "url": "https://iflow.co.in",
                   "logo": "https://iflow.co.in/hero/logo.png",
                   "sameAs": [
-                    "https://www.linkedin.com/company/iflow/",
+                    "https://www.linkedin.com/company/lflow/",
                     "https://www.instagram.com/iflow.co.in?stkn=NmN2MzZoamFoZXFp"
                   ],
                   "contactPoint": [

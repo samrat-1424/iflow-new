@@ -9,25 +9,67 @@ interface EcosystemCanvas3DProps {
 
 export default function EcosystemCanvas3D({ activeStep = 0 }: EcosystemCanvas3DProps) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const activeStepRef = useRef(activeStep);
+
+  useEffect(() => {
+    activeStepRef.current = activeStep;
+  }, [activeStep]);
 
   useEffect(() => {
     const container = mountRef.current;
-    if (!container) return;
+    if (!container || typeof window === "undefined" || !("WebGL2RenderingContext" in window)) {
+      return;
+    }
+
+    const canvas = document.createElement("canvas");
+    let gl: WebGL2RenderingContext | null = null;
+    try {
+      gl =
+        canvas.getContext("webgl2", {
+          alpha: true,
+          antialias: true,
+          powerPreference: "high-performance",
+        }) ||
+        canvas.getContext("webgl2", {
+          alpha: true,
+          antialias: true,
+          powerPreference: "default",
+        }) ||
+        canvas.getContext("webgl2");
+    } catch {
+      return;
+    }
+
+    if (!gl || gl.isContextLost()) return;
+
+    const initialWidth = Math.max(container.clientWidth, 1);
+    const initialHeight = Math.max(container.clientHeight, 1);
 
     // Scene, Camera, Renderer
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       45,
-      container.clientWidth / container.clientHeight,
+      initialWidth / initialHeight,
       0.1,
       1000
     );
     camera.position.z = 24;
     camera.position.y = 2;
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: "high-performance" });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        context: gl as unknown as WebGLRenderingContext,
+        alpha: true,
+        antialias: true,
+      });
+    } catch {
+      return;
+    }
+
+    renderer.setSize(initialWidth, initialHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     container.appendChild(renderer.domElement);
 
     // Group to hold all 3D objects for gentle mouse rotation
@@ -144,6 +186,7 @@ export default function EcosystemCanvas3D({ activeStep = 0 }: EcosystemCanvas3DP
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
       const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const y = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
       targetRotY = x * 0.35;
@@ -155,8 +198,8 @@ export default function EcosystemCanvas3D({ activeStep = 0 }: EcosystemCanvas3DP
     // Resize Observer
     const handleResize = () => {
       if (!container) return;
-      const width = container.clientWidth;
-      const height = container.clientHeight;
+      const width = Math.max(container.clientWidth, 1);
+      const height = Math.max(container.clientHeight, 1);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
@@ -166,11 +209,15 @@ export default function EcosystemCanvas3D({ activeStep = 0 }: EcosystemCanvas3DP
 
     // Animation Loop with IntersectionObserver (0% GPU/CPU when scrolled away)
     let animId: number = 0;
-    let clock = new THREE.Clock();
+    const clock = new THREE.Clock();
     let isVisible = true;
+    let isContextLost = false;
 
     const animate = () => {
-      if (!isVisible) return;
+      if (!isVisible || isContextLost) {
+        animId = 0;
+        return;
+      }
       animId = requestAnimationFrame(animate);
       const time = clock.getElapsedTime();
 
@@ -197,7 +244,7 @@ export default function EcosystemCanvas3D({ activeStep = 0 }: EcosystemCanvas3DP
         sphere.position.y = Math.sin(time * 1.5 + i) * 1.2;
 
         // Pulse scale on active step
-        const isActive = i === activeStep;
+        const isActive = i === activeStepRef.current;
         const targetScale = isActive ? 1.4 + Math.sin(time * 4) * 0.15 : 1;
         sphere.scale.set(targetScale, targetScale, targetScale);
       });
@@ -212,11 +259,31 @@ export default function EcosystemCanvas3D({ activeStep = 0 }: EcosystemCanvas3DP
       renderer.render(scene, camera);
     };
 
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      isContextLost = true;
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    };
+
+    const handleContextRestored = () => {
+      isContextLost = false;
+      if (isVisible && !animId) {
+        clock.start();
+        animate();
+      }
+    };
+
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
+
     // IntersectionObserver to pause when not visible on screen
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisible = entry.isIntersecting;
-        if (isVisible && !animId) {
+        if (isVisible && !isContextLost && !animId) {
           clock.start();
           animate();
         } else if (!isVisible && animId) {
@@ -236,10 +303,16 @@ export default function EcosystemCanvas3D({ activeStep = 0 }: EcosystemCanvas3DP
       if (animId) cancelAnimationFrame(animId);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("resize", handleResize);
+      canvas.removeEventListener("webglcontextlost", handleContextLost, false);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored, false);
       if (renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
       renderer.dispose();
+      nodeSpheres.forEach((sphere) => {
+        sphere.geometry.dispose();
+        (sphere.material as THREE.Material).dispose();
+      });
       outerGeo.dispose();
       outerMat.dispose();
       innerGeo.dispose();
@@ -251,7 +324,7 @@ export default function EcosystemCanvas3D({ activeStep = 0 }: EcosystemCanvas3DP
       particleGeo.dispose();
       particleMat.dispose();
     };
-  }, [activeStep]);
+  }, []);
 
   return (
     <div
